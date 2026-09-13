@@ -4,6 +4,10 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Journal — Veloce</title>
+<meta name="description" content="The Veloce Journal — field notes on performance, ownership and the culture around the world's most exceptional cars.">
+<meta property="og:title" content="The Journal — Veloce">
+<meta property="og:description" content="Field notes on performance, ownership and the culture around the world's most exceptional cars.">
+<meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -185,6 +189,33 @@
 
   footer{border-top:1px solid var(--line); padding:40px 0; text-align:center; color:var(--muted-2); font-size:12.5px;}
 
+  /* modal */
+  .modal-overlay{
+    display:none; position:fixed; inset:0; z-index:200; background:rgba(0,0,0,0.6);
+    align-items:center; justify-content:center; padding:20px;
+  }
+  .modal-overlay.open{display:flex;}
+  .modal-box{
+    background:var(--surface); border:1px solid var(--line); border-radius:16px; padding:28px;
+    width:100%; max-width:460px; max-height:88vh; overflow-y:auto; transform:translateY(14px); position:relative;
+  }
+  .modal-overlay.open .modal-box{transform:none;}
+  .modal-close-btn{position:absolute; top:16px; right:16px; background:none; border:none; color:var(--muted); font-size:18px; line-height:1;}
+  .modal-close-btn:hover{color:var(--text);}
+  .m-field{margin-bottom:12px;}
+  .m-field label{display:block; font-size:11.5px; color:var(--muted); margin-bottom:6px;}
+  .m-field input, .m-field select{
+    width:100%; background:#0f0f0e; border:1px solid var(--line); border-radius:7px; padding:9px 11px;
+    color:var(--text); font-size:13.5px; font-family:inherit;
+  }
+  /* auth modal */
+  .auth-tabs{display:flex; gap:6px; margin-bottom:20px; background:var(--surface-2); padding:4px; border-radius:9px; width:fit-content;}
+  .auth-tabs button{background:none; border:none; color:var(--muted); font-size:13px; font-weight:600; padding:8px 18px; border-radius:6px; transition:all .2s;}
+  .auth-tabs button.active{background:var(--lime); color:#0a0a09;}
+  .auth-error{color:var(--amber); font-size:12.5px; margin:-4px 0 12px; line-height:1.4;}
+  .auth-hint{font-size:12.5px; color:var(--muted); text-align:center; margin-top:14px;}
+  .auth-hint a{color:var(--lime); font-weight:600;}
+
   .toast{
     position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
     background:var(--lime); color:#0a0a09; padding:13px 22px; border-radius:9px; font-size:13.5px; font-weight:600;
@@ -208,11 +239,11 @@
       <a href="../index.html">Rent</a>
       <a href="./buy.html">Buy</a>
       <a href="./brands.html">Brands</a>
-      <a href="./journal.html">Journal</a>
-      <a href="journal.html" class="active">Journal</a>
+      <a href="#" class="active">Journal</a>
     </nav>
     <div class="nav-right">
       <a href="../index.html" class="btn btn-ghost desktop-only">Back to site</a>
+      <button class="btn btn-ghost desktop-only" id="signInBtn">Sign in</button>
       <button class="menu-toggle" id="menuToggleBtn" aria-label="Open menu" aria-expanded="false">
         <svg id="menuIconOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         <svg id="menuIconClose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M6 6l12 12M18 6L6 18"/></svg>
@@ -221,11 +252,12 @@
   </div>
   <div class="mobile-menu" id="mobileMenu">
     <div class="wrap mobile-menu-inner">
-      <a href="../index.html">Rent</a>
+      <a href="index.html">Rent</a>
       <a href="./buy.html">Buy</a>
       <a href="./brands.html">Brands</a>
-      <a href="./journal.html">Journal</a>
+      <a href="#" class="active">Journal</a>
       <a href="../index.html" class="mm-back">← Back to site</a>
+      <button class="btn btn-lime" style="margin-top:10px;" id="mobileSignInBtn">Sign in</button>
     </div>
   </div>
 </header>
@@ -315,11 +347,247 @@
   </div>
 </div>
 
-<footer>
-  <div class="wrap">VELOCE — © 2026. All rights reserved. A concept build.</div>
+<footer class="bg-[#0b0c0e] text-white">
+
+  <!-- Main Footer -->
+  <div class="max-w-7xl mx-auto px-6 md:px-10 py-16">
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
+
+      <!-- Logo -->
+      <div>
+        <h2 class="text-2xl font-bold tracking-tight">
+          VELOC<span class="text-lime-400">E</span>
+        </h2>
+
+        <p class="text-gray-400 text-sm leading-6 mt-5 max-w-xs">
+          Curating the world's most extraordinary automotive
+          experiences since 2018.
+        </p>
+
+        <div class="flex gap-3 mt-6">
+          <a href="#"
+            class="w-10 h-10 rounded-full border border-gray-800
+            flex items-center justify-center text-gray-400
+            hover:text-lime-400 hover:border-lime-400 transition">
+            ↗
+          </a>
+
+          <a href="#"
+            class="w-10 h-10 rounded-full border border-gray-800
+            flex items-center justify-center text-gray-400
+            hover:text-lime-400 hover:border-lime-400 transition">
+            ◉
+          </a>
+
+          <a href="#"
+            class="w-10 h-10 rounded-full border border-gray-800
+            flex items-center justify-center text-gray-400
+            hover:text-lime-400 hover:border-lime-400 transition">
+            @
+          </a>
+        </div>
+      </div>
+
+
+      <!-- Fleet -->
+      <div>
+        <h3 class="text-base font-medium mb-5">
+          Fleet
+        </h3>
+
+        <ul class="space-y-3 text-sm text-gray-400">
+          <li>
+            <a href="#" class="hover:text-white transition">
+              Luxury Sedans
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="hover:text-white transition">
+              Sports Cars
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="hover:text-white transition">
+              Performance SUVs
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="hover:text-white transition">
+              Electric & Hybrid
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="hover:text-white transition">
+              Exotic Specials
+            </a>
+          </li>
+        </ul>
+      </div>
+
+
+      <!-- Company -->
+      <div>
+        <h3 class="text-base font-medium mb-5">
+          Company
+        </h3>
+
+        <ul class="space-y-3 text-sm text-gray-400">
+          <li>
+            <a href="#" class="hover:text-white transition">
+              About Us
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="hover:text-white transition">
+              Careers
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="hover:text-white transition">
+              Journal
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="hover:text-white transition">
+              Contact
+            </a>
+          </li>
+
+          <li>
+            <a href="#" class="hover:text-white transition">
+              FAQ
+            </a>
+          </li>
+        </ul>
+      </div>
+
+
+      <!-- Newsletter -->
+      <div>
+        <h3 class="text-base font-medium mb-5">
+          Newsletter
+        </h3>
+
+        <p class="text-gray-400 text-sm leading-6 mb-5">
+          Subscribe for early access to new fleet
+          arrivals and exclusive deals.
+        </p>
+
+        <div class="flex">
+
+          <input
+            type="email"
+            placeholder="Email Address"
+            class="w-full bg-[#202124] border border-gray-800
+            rounded-l-xl px-4 py-3 text-sm outline-none
+            text-white placeholder:text-gray-500
+            focus:border-lime-400"
+          />
+
+          <button
+            class="w-12 ml-2 rounded-xl bg-lime-400
+            text-black flex items-center justify-center
+            hover:bg-lime-300 transition text-xl"
+          >
+            →
+          </button>
+
+        </div>
+
+        <div class="flex gap-5 mt-7 text-gray-500 text-lg">
+          ◎
+          ▣
+          ◇
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <!-- Bottom -->
+  <div class="border-t border-[#17181a]">
+
+    <div
+      class="max-w-7xl mx-auto px-6 md:px-10 py-8
+      flex flex-col md:flex-row justify-between
+      items-center gap-5"
+    >
+
+      <p class="text-[11px] text-gray-500 uppercase">
+        © 2024 VELOCE LUXURY AUTOMOTIVE. ALL RIGHTS RESERVED.
+      </p>
+
+      <div class="flex gap-7 text-[11px] text-gray-500">
+
+        <a href="#" class="hover:text-white transition">
+          Privacy Policy
+        </a>
+
+        <a href="#" class="hover:text-white transition">
+          Terms of Service
+        </a>
+
+        <a href="#" class="hover:text-white transition">
+          Cookies
+        </a>
+
+      </div>
+
+    </div>
+
+  </div>
+
 </footer>
 
+<!-- Sign In / Sign Up Modal -->
+<div class="modal-overlay" id="signInModal">
+  <div class="modal-box" style="max-width:400px;">
+    <button class="modal-close-btn" data-close>&times;</button>
+    <div id="authFormArea">
+      <div class="auth-tabs" id="authTabs">
+        <button class="active" data-authmode="login">Sign In</button>
+        <button data-authmode="signup">Sign Up</button>
+      </div>
+      <div class="m-field" id="authNameField" style="display:none;">
+        <label>Full name</label>
+        <input id="authName" placeholder="e.g. Alisher Karimov">
+      </div>
+      <div class="m-field">
+        <label>Email</label>
+        <input id="authEmail" type="email" placeholder="you@example.com">
+      </div>
+      <div class="m-field">
+        <label>Password</label>
+        <input id="authPassword" type="password" placeholder="At least 6 characters">
+      </div>
+      <div class="auth-error" id="authError" style="display:none;"></div>
+      <button class="btn btn-lime" style="width:100%; margin-top:6px;" id="authSubmitBtn">Sign In</button>
+      <p class="auth-hint" id="authHint">Don't have an account? <a href="#" id="authSwitchLink">Sign up</a></p>
+    </div>
+    <div id="authSuccess" style="display:none; text-align:center; padding:10px 0;">
+      <div style="width:52px; height:52px; margin:0 auto 14px; border-radius:50%; background:rgba(199,255,61,0.15); border:1px solid var(--lime); display:flex; align-items:center; justify-content:center;">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c7ff3d" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
+      </div>
+      <h3 style="margin-bottom:4px;" id="authWelcomeTitle">Welcome!</h3>
+      <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">You're signed in as <strong id="authWelcomeEmail" style="color:var(--text);"></strong></p>
+      <button class="btn btn-ghost" style="width:100%;" data-close>Done</button>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
+<script src="https://cdn.tailwindcss.com"></script>
 
 <script>
 /* ---------------- DATA ---------------- */
@@ -677,6 +945,116 @@ function setMobileMenu(open){
 menuToggleBtn.addEventListener('click', ()=> setMobileMenu(!mobileMenu.classList.contains('open')));
 mobileMenu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> setMobileMenu(false)));
 window.addEventListener('resize', ()=>{ if(window.innerWidth > 760) setMobileMenu(false); });
+
+/* ---------------- MODAL HELPERS ---------------- */
+function openModal(id){ document.getElementById(id).classList.add('open'); }
+function closeModal(id){ document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('[data-close]').forEach(btn=>{
+  btn.addEventListener('click', (e)=> closeModal(e.target.closest('.modal-overlay').id));
+});
+document.querySelectorAll('.modal-overlay').forEach(ov=>{
+  ov.addEventListener('click', (e)=>{ if(e.target === ov) closeModal(ov.id); });
+});
+
+/* ---------------- SIGN IN / SIGN UP (shared across all Veloce pages via localStorage) ---------------- */
+function loadUsers(){ try{ return JSON.parse(localStorage.getItem('veloceUsers')) || []; }catch(e){ return []; } }
+function saveUsers(users){ localStorage.setItem('veloceUsers', JSON.stringify(users)); }
+function loadCurrentUser(){ try{ return JSON.parse(localStorage.getItem('veloceCurrentUser')); }catch(e){ return null; } }
+function saveCurrentUser(user){ if(user) localStorage.setItem('veloceCurrentUser', JSON.stringify(user)); else localStorage.removeItem('veloceCurrentUser'); }
+
+const authState = { mode:'login', users: loadUsers(), currentUser: loadCurrentUser() };
+
+function setAuthMode(mode){
+  authState.mode = mode;
+  document.querySelectorAll('#authTabs button').forEach(b=> b.classList.toggle('active', b.dataset.authmode===mode));
+  document.getElementById('authNameField').style.display = mode==='signup' ? 'block' : 'none';
+  document.getElementById('authSubmitBtn').textContent = mode==='signup' ? 'Create account' : 'Sign In';
+  const hint = document.getElementById('authHint');
+  hint.innerHTML = mode==='signup'
+    ? `Already have an account? <a href="#" id="authSwitchLink">Sign in</a>`
+    : `Don't have an account? <a href="#" id="authSwitchLink">Sign up</a>`;
+  document.getElementById('authError').style.display = 'none';
+  document.getElementById('authSwitchLink').addEventListener('click', (e)=>{
+    e.preventDefault();
+    setAuthMode(authState.mode==='login' ? 'signup' : 'login');
+  });
+}
+document.getElementById('authTabs').addEventListener('click', (e)=>{
+  const btn = e.target.closest('button');
+  if(!btn) return;
+  setAuthMode(btn.dataset.authmode);
+});
+
+function showAuthError(msg){
+  const el = document.getElementById('authError');
+  el.textContent = msg;
+  el.style.display = 'block';
+}
+
+function openSignInModal(){
+  document.getElementById('authFormArea').style.display = 'block';
+  document.getElementById('authSuccess').style.display = 'none';
+  document.getElementById('authName').value = '';
+  document.getElementById('authEmail').value = '';
+  document.getElementById('authPassword').value = '';
+  setAuthMode('login');
+  openModal('signInModal');
+}
+
+function updateSignedInUI(){
+  const label = authState.currentUser ? authState.currentUser.name.split(' ')[0] : 'Sign in';
+  document.getElementById('signInBtn').textContent = label;
+  document.getElementById('mobileSignInBtn').textContent = label;
+  document.getElementById('signInBtn').title = authState.currentUser ? 'Click to sign out' : '';
+}
+
+document.getElementById('authSubmitBtn').addEventListener('click', ()=>{
+  const name = document.getElementById('authName').value.trim();
+  const email = document.getElementById('authEmail').value.trim().toLowerCase();
+  const password = document.getElementById('authPassword').value;
+  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+
+  if(!emailOk){ showAuthError('Please enter a valid email address.'); return; }
+  if(password.length < 6){ showAuthError('Password must be at least 6 characters.'); return; }
+
+  if(authState.mode === 'signup'){
+    if(!name){ showAuthError('Please enter your full name.'); return; }
+    if(authState.users.some(u=>u.email===email)){ showAuthError('An account with this email already exists.'); return; }
+    const user = {name, email, password};
+    authState.users.push(user);
+    authState.currentUser = user;
+    saveUsers(authState.users);
+  } else {
+    const user = authState.users.find(u=> u.email===email && u.password===password);
+    if(!user){ showAuthError('Incorrect email or password.'); return; }
+    authState.currentUser = user;
+  }
+  saveCurrentUser(authState.currentUser);
+
+  document.getElementById('authFormArea').style.display = 'none';
+  document.getElementById('authSuccess').style.display = 'block';
+  document.getElementById('authWelcomeTitle').textContent = `Welcome, ${authState.currentUser.name.split(' ')[0]}!`;
+  document.getElementById('authWelcomeEmail').textContent = authState.currentUser.email;
+  updateSignedInUI();
+  toast(`Signed in as ${authState.currentUser.name}`);
+});
+
+document.getElementById('signInBtn').addEventListener('click', ()=>{
+  if(authState.currentUser){
+    authState.currentUser = null;
+    saveCurrentUser(null);
+    updateSignedInUI();
+    toast('Signed out');
+    return;
+  }
+  openSignInModal();
+});
+document.getElementById('mobileSignInBtn').addEventListener('click', ()=>{
+  setMobileMenu(false);
+  document.getElementById('signInBtn').click();
+});
+updateSignedInUI();
+
 
 /* ---------------- INIT ---------------- */
 renderTagTabs();
