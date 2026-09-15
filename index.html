@@ -1,1098 +1,2816 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Veloce — Drive the extraordinary</title>
-<meta name="description" content="Rent or buy exceptional cars with Veloce — a curated fleet of 1,200+ premium and exotic vehicles, fast delivery, and verified sellers.">
-<meta property="og:title" content="Veloce — Drive the extraordinary">
-<meta property="og:description" content="Rent or buy exceptional cars with Veloce — a curated fleet of 1,200+ premium and exotic vehicles.">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0a0a09;
-    --surface:#141412;
-    --surface-2:#1c1c19;
-    --line:rgba(255,255,255,0.08);
-    --line-strong:rgba(255,255,255,0.14);
-    --text:#f3f2ec;
-    --muted:#928f84;
-    --muted-2:#5f5d55;
-    --lime:#c7ff3d;
-    --lime-dim:#8fb82c;
-    --amber:#ff6a3d;
-    --radius-s:4px;
-    --radius-m:10px;
-    --font-display:'Space Grotesk', sans-serif;
-    --font-body:'Inter', sans-serif;
-  }
-  *{box-sizing:border-box; margin:0; padding:0;}
-  html{scroll-behavior:smooth;}
-  body{
-    background:var(--bg);
-    color:var(--text);
-    font-family:var(--font-body);
-    line-height:1.5;
-    -webkit-font-smoothing:antialiased;
-  }
-  img{max-width:100%; display:block;}
-  a{color:inherit;}
-  button{font-family:inherit; cursor:pointer;}
-  :focus-visible{outline:2px solid var(--lime); outline-offset:2px;}
-  .wrap{max-width:1180px; margin:0 auto; padding:0 32px;}
-  @media(max-width:640px){.wrap{padding:0 18px;}}
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Veloce — Drive the extraordinary</title>
+    <meta
+      name="description"
+      content="Rent or buy exceptional cars with Veloce — a curated fleet of 1,200+ premium and exotic vehicles, fast delivery, and verified sellers."
+    />
+    <meta property="og:title" content="Veloce — Drive the extraordinary" />
+    <meta
+      property="og:description"
+      content="Rent or buy exceptional cars with Veloce — a curated fleet of 1,200+ premium and exotic vehicles."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-  /* ---------- NAV ---------- */
-  header.site{
-    position:sticky; top:0; z-index:50;
-    background:rgba(10,10,9,0.86);
-    backdrop-filter:blur(10px);
-    border-bottom:1px solid var(--line);
-  }
-  .navbar{display:flex; align-items:center; justify-content:space-between; height:72px;}
-  .brand{font-family:var(--font-display); font-weight:700; font-size:22px; letter-spacing:0.5px; display:flex; align-items:center; gap:8px;}
-  .brand .dot{width:8px;height:8px;background:var(--lime);border-radius:50%;}
-  nav.links{display:flex; gap:32px; font-size:14px; color:var(--muted);}
-  nav.links a{transition:color .2s;}
-  nav.links a:hover{color:var(--text);}
-  .nav-right{display:flex; align-items:center; gap:18px;}
-  .saved-pill{
-    display:flex; align-items:center; gap:6px; font-size:13px; color:var(--muted);
-    border:1px solid var(--line); padding:7px 12px; border-radius:100px; transition:all .2s;
-  }
-  .saved-pill:hover{border-color:var(--lime); color:var(--lime);}
-  .saved-pill svg{width:14px;height:14px;}
-  .btn{
-    border:none; border-radius:6px; font-weight:600; font-size:14px;
-    padding:11px 20px; transition:transform .15s ease, background .2s ease, opacity .2s ease;
-  }
-  .btn:active{transform:scale(0.97);}
-  .btn-lime{background:var(--lime); color:#0a0a09;}
-  .btn-lime:hover{background:#d8ff6b;}
-  .btn-ghost{background:transparent; color:var(--text); border:1px solid var(--line-strong);}
-  .btn-ghost:hover{border-color:var(--lime); color:var(--lime);}
-  .menu-toggle{
-    display:none; align-items:center; justify-content:center;
-    width:38px; height:38px; background:none; border:1px solid var(--line);
-    border-radius:8px; color:var(--text); flex-shrink:0;
-  }
-  .menu-toggle:hover{border-color:var(--lime); color:var(--lime);}
-  .menu-toggle svg{width:20px; height:20px;}
-  .mobile-menu{
-    display:none; flex-direction:column; gap:2px;
-    border-top:1px solid var(--line); background:var(--bg);
-    max-height:0; overflow:hidden; transition:max-height .25s ease;
-  }
-  .mobile-menu.open{max-height:480px;}
-  .mobile-menu-inner{display:flex; flex-direction:column; gap:2px; padding:14px 0 22px;}
-  .mobile-menu a{
-    padding:13px 4px; font-size:14.5px; color:var(--text); border-bottom:1px solid var(--line);
-  }
-  .mobile-menu a:hover{color:var(--lime);}
-  .mobile-menu .mm-actions{display:flex; gap:10px; margin-top:14px;}
-  .mobile-menu .mm-actions .btn{flex:1;}
-  @media(max-width:860px){
-    nav.links{display:none;}
-    .menu-toggle{display:flex;}
-    .mobile-menu{display:flex;}
-    .desktop-only{display:none !important;}
-  }
+    <!-- 3D sahna: modul grafi va model birinchi navbatda yuklansin -->
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "./assets/three/three.module.min.js",
+          "three/addons/": "./assets/three/jsm/"
+        }
+      }
+    </script>
+    <link rel="modulepreload" href="./assets/three/three.module.min.js" />
+    <link rel="modulepreload" href="./assets/three/jsm/loaders/GLTFLoader.js" />
+    <link
+      rel="modulepreload"
+      href="./assets/three/jsm/loaders/DRACOLoader.js"
+    />
+    <link
+      rel="modulepreload"
+      href="./assets/three/jsm/controls/OrbitControls.js"
+    />
+    <link
+      rel="modulepreload"
+      href="./assets/three/jsm/environments/RoomEnvironment.js"
+    />
+    <link
+      rel="modulepreload"
+      href="./assets/three/jsm/utils/BufferGeometryUtils.js"
+    />
+    <link rel="modulepreload" href="./assets/car3d.js" />
+    <link
+      rel="preload"
+      as="fetch"
+      type="model/gltf-binary"
+      href="./assets/three/models/ferrari.glb"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="fetch"
+      href="./assets/three/jsm/libs/draco/gltf/draco_wasm_wrapper.js"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      as="fetch"
+      href="./assets/three/jsm/libs/draco/gltf/draco_decoder.wasm"
+      crossorigin
+    />
+    <script>
+      /* tahlil (parsing) bloklansa ham 3D darrov yuklana boshlasin */
+      import("./assets/car3d.js");
+    </script>
+    <style>
+      :root {
+        --bg: #0a0a09;
+        --surface: #141412;
+        --surface-2: #1c1c19;
+        --line: rgba(255, 255, 255, 0.08);
+        --line-strong: rgba(255, 255, 255, 0.14);
+        --text: #f3f2ec;
+        --muted: #928f84;
+        --muted-2: #5f5d55;
+        --lime: #c7ff3d;
+        --lime-dim: #8fb82c;
+        --amber: #ff6a3d;
+        --radius-s: 4px;
+        --radius-m: 10px;
+        --font-display: "Space Grotesk", sans-serif;
+        --font-body: "Inter", sans-serif;
+      }
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        background: var(--bg);
+        color: var(--text);
+        font-family: var(--font-body);
+        line-height: 1.5;
+        -webkit-font-smoothing: antialiased;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      a {
+        color: inherit;
+      }
+      button {
+        font-family: inherit;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--lime);
+        outline-offset: 2px;
+      }
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      @media (max-width: 640px) {
+        .wrap {
+          padding: 0 18px;
+        }
+      }
 
-  /* ---------- HERO ---------- */
-  .hero{padding:72px 0 40px; text-align:center; position:relative;}
-  .hero-eyebrow{
-    display:flex; justify-content:center; gap:28px; margin-bottom:22px;
-  }
-  .hero h1{
-    font-family:var(--font-display);
-    font-size:clamp(34px,6vw,58px);
-    line-height:1.06;
-    font-weight:700;
-    letter-spacing:-1px;
-  }
-  .hero h1 .accent{color:var(--lime);}
-  .hero-stats{
-    display:flex; justify-content:center; gap:48px; margin-top:26px; flex-wrap:wrap;
-  }
-  .hero-stats div{text-align:center;}
-  .hero-stats strong{display:block; font-family:var(--font-display); font-size:20px;}
-  .hero-stats span{font-size:12px; color:var(--muted-2); letter-spacing:0.5px;}
+      /* ---------- NAV ---------- */
+      header.site {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(10, 10, 9, 0.86);
+        backdrop-filter: blur(10px);
+        border-bottom: 1px solid var(--line);
+      }
+      .navbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 72px;
+      }
+      .brand {
+        font-family: var(--font-display);
+        font-weight: 700;
+        font-size: 22px;
+        letter-spacing: 0.5px;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .brand .dot {
+        width: 8px;
+        height: 8px;
+        background: var(--lime);
+        border-radius: 50%;
+      }
+      nav.links {
+        display: flex;
+        gap: 32px;
+        font-size: 14px;
+        color: var(--muted);
+      }
+      nav.links a {
+        transition: color 0.2s;
+      }
+      nav.links a:hover {
+        color: var(--text);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+      }
+      .saved-pill {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        padding: 7px 12px;
+        border-radius: 100px;
+        transition: all 0.2s;
+      }
+      .saved-pill:hover {
+        border-color: var(--lime);
+        color: var(--lime);
+      }
+      .saved-pill svg {
+        width: 14px;
+        height: 14px;
+      }
+      .btn {
+        border: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 14px;
+        padding: 11px 20px;
+        transition:
+          transform 0.15s ease,
+          background 0.2s ease,
+          opacity 0.2s ease;
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn-lime {
+        background: var(--lime);
+        color: #0a0a09;
+      }
+      .btn-lime:hover {
+        background: #d8ff6b;
+      }
+      .btn-ghost {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--line-strong);
+      }
+      .btn-ghost:hover {
+        border-color: var(--lime);
+        color: var(--lime);
+      }
+      .menu-toggle {
+        display: none;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        background: none;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        color: var(--text);
+        flex-shrink: 0;
+      }
+      .menu-toggle:hover {
+        border-color: var(--lime);
+        color: var(--lime);
+      }
+      .menu-toggle svg {
+        width: 20px;
+        height: 20px;
+      }
+      .mobile-menu {
+        display: none;
+        flex-direction: column;
+        gap: 2px;
+        border-top: 1px solid var(--line);
+        background: var(--bg);
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.25s ease;
+      }
+      .mobile-menu.open {
+        max-height: 480px;
+      }
+      .mobile-menu-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        padding: 14px 0 22px;
+      }
+      .mobile-menu a {
+        padding: 13px 4px;
+        font-size: 14.5px;
+        color: var(--text);
+        border-bottom: 1px solid var(--line);
+      }
+      .mobile-menu a:hover {
+        color: var(--lime);
+      }
+      .mobile-menu .mm-actions {
+        display: flex;
+        gap: 10px;
+        margin-top: 14px;
+      }
+      .mobile-menu .mm-actions .btn {
+        flex: 1;
+      }
+      @media (max-width: 860px) {
+        nav.links {
+          display: none;
+        }
+        .menu-toggle {
+          display: flex;
+        }
+        .mobile-menu {
+          display: flex;
+        }
+        .desktop-only {
+          display: none !important;
+        }
+      }
 
-  .hero-stage{
-    position:relative; max-width:900px; margin:48px auto 0;
-  }
-  .stage-glow{
-    position:absolute; inset:auto 8% 6% 8%; height:60%;
-    background:radial-gradient(ellipse at center, rgba(199,255,61,0.35), transparent 70%);
-    filter:blur(10px); z-index:0;
-  }
-  .stage-panel{
-    position:relative; z-index:1; border-radius:20px; overflow:hidden;
-    border:1px solid var(--line);
-    background:linear-gradient(180deg,#151512,#0c0c0b);
-  }
-  .stage-img-wrap{position:relative; height:300px; overflow:hidden;}
-  .stage-img-wrap img{
-    width:100%; height:100%; object-fit:cover; opacity:0.92;
-  }
-  .stage-fallback{
-    position:absolute; inset:0; display:none; align-items:center; justify-content:center;
-    font-family:var(--font-display); font-size:15px; color:var(--muted); background:#111;
-    letter-spacing:1px; text-align:center; padding:20px;
-  }
-  .stage-tagchip{
-    position:absolute; top:16px; left:16px; background:var(--lime); color:#0a0a09;
-    font-size:12px; font-weight:700; padding:6px 12px; border-radius:100px;
-  }
-  .stage-model{position:absolute; bottom:16px; left:16px; font-family:var(--font-display); font-size:15px; color:#fff; text-shadow:0 2px 8px rgba(0,0,0,0.6);}
+      /* ---------- HERO ---------- */
+      .hero {
+        padding: 72px 0 40px;
+        text-align: center;
+        position: relative;
+      }
+      .hero-eyebrow {
+        display: flex;
+        justify-content: center;
+        gap: 28px;
+        margin-bottom: 22px;
+      }
+      .hero h1 {
+        font-family: var(--font-display);
+        font-size: clamp(34px, 6vw, 58px);
+        line-height: 1.06;
+        font-weight: 700;
+        letter-spacing: -1px;
+      }
+      .hero h1 .accent {
+        color: var(--lime);
+      }
+      .hero-stats {
+        display: flex;
+        justify-content: center;
+        gap: 48px;
+        margin-top: 26px;
+        flex-wrap: wrap;
+      }
+      .hero-stats div {
+        text-align: center;
+      }
+      .hero-stats strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 20px;
+      }
+      .hero-stats span {
+        font-size: 12px;
+        color: var(--muted-2);
+        letter-spacing: 0.5px;
+      }
 
-  /* search card */
-  .search-card{
-    position:relative; z-index:2; margin:-46px auto 0; max-width:840px;
-    background:var(--surface); border:1px solid var(--line-strong);
-    border-radius:16px; padding:22px 22px 20px; box-shadow:0 30px 60px rgba(0,0,0,0.45);
-  }
-  .search-tabs{display:flex; gap:6px; margin-bottom:18px; width:fit-content; background:var(--surface-2); padding:4px; border-radius:9px;}
-  .search-tabs button{
-    background:none; border:none; color:var(--muted); font-size:13px; font-weight:600;
-    padding:8px 18px; border-radius:6px; transition:all .2s;
-  }
-  .search-tabs button.active{background:var(--lime); color:#0a0a09;}
-  .search-fields{
-    display:grid; grid-template-columns:1.2fr 1.2fr 1fr auto; gap:14px; align-items:end;
-  }
-  @media(max-width:760px){.search-fields{grid-template-columns:1fr 1fr;}}
-  .field label{display:block; font-size:10.5px; text-transform:uppercase; letter-spacing:1px; color:var(--muted-2); margin-bottom:7px;}
-  .field .control{
-    display:flex; align-items:center; gap:8px; border:1px solid var(--line);
-    border-radius:8px; padding:10px 12px; background:#0f0f0e;
-  }
-  .field .control svg{width:15px; height:15px; color:var(--muted); flex-shrink:0;}
-  .field input, .field select{
-    background:none; border:none; color:var(--text); font-size:13.5px; width:100%; font-family:inherit;
-  }
-  .field select{appearance:none; cursor:pointer;}
-  .field input:focus, .field select:focus{outline:none;}
-  .search-btn{
-    display:flex; align-items:center; gap:8px; justify-content:center;
-    background:var(--lime); color:#0a0a09; border:none; border-radius:8px;
-    padding:12px 22px; font-weight:700; font-size:13.5px; white-space:nowrap; height:41px;
-  }
-  .search-btn:hover{background:#d8ff6b;}
-  @media(max-width:760px){.search-btn{grid-column:1/-1;}}
+      .hero-stage {
+        position: relative;
+        max-width: 900px;
+        margin: 48px auto 0;
+      }
+      .stage-glow {
+        position: absolute;
+        inset: auto 8% 6% 8%;
+        height: 60%;
+        background: radial-gradient(
+          ellipse at center,
+          rgba(199, 255, 61, 0.35),
+          transparent 70%
+        );
+        filter: blur(10px);
+        z-index: 0;
+      }
+      .stage-panel {
+        position: relative;
+        z-index: 1;
+        border-radius: 20px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+        background: linear-gradient(180deg, #151512, #0c0c0b);
+      }
+      .stage-img-wrap {
+        position: relative;
+        height: 380px;
+        overflow: hidden;
+        background:
+          radial-gradient(
+            ellipse at 50% 75%,
+            rgba(199, 255, 61, 0.1),
+            transparent 60%
+          ),
+          linear-gradient(180deg, #141413, #0b0b0a);
+      }
+      @media (max-width: 760px) {
+        .stage-img-wrap {
+          height: 300px;
+        }
+      }
+      @media (max-width: 560px) {
+        .stage-hint {
+          display: none;
+        }
+      }
+      .stage-img-wrap img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        opacity: 0.92;
+      }
+      /* 3D sahna */
+      .stage-3d {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        cursor: grab;
+        opacity: 0;
+        transition: opacity 0.6s ease;
+      }
+      .stage-3d:active {
+        cursor: grabbing;
+      }
+      .stage-3d canvas {
+        display: block;
+        width: 100% !important;
+        height: 100% !important;
+      }
+      .hero-stage.live .stage-3d,
+      .hero-stage.ready .stage-3d {
+        opacity: 1;
+      }
+      .stage-poster {
+        transition: opacity 0.6s ease;
+      }
+      .hero-stage.live .stage-poster {
+        opacity: 0.22 !important;
+      }
+      .hero-stage.ready .stage-poster {
+        opacity: 0 !important;
+      }
+      .hero-stage.no3d .stage-3d {
+        display: none;
+      }
+      /* yuklanish holati — poster xira fonda, ustida lime loader */
+      .stage-poster {
+        filter: blur(14px) saturate(0.7) brightness(0.45);
+        transform: scale(1.06);
+        opacity: 0.5;
+      }
+      .hero-stage.no3d .stage-poster {
+        filter: none;
+        transform: none;
+        opacity: 0.92;
+      }
+      .stage-loading {
+        position: absolute;
+        inset: 0;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 14px;
+        pointer-events: none;
+      }
+      .stage-loading .ring {
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        border: 2px solid rgba(199, 255, 61, 0.18);
+        border-top-color: var(--lime);
+        animation: stage-spin 0.9s linear infinite;
+      }
+      .stage-loading .cap {
+        font-size: 10.5px;
+        letter-spacing: 2.5px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .stage-loading .bar {
+        width: 120px;
+        height: 2px;
+        border-radius: 2px;
+        background: rgba(255, 255, 255, 0.08);
+        overflow: hidden;
+      }
+      .stage-loading .bar i {
+        display: block;
+        height: 100%;
+        width: 30%;
+        background: var(--lime);
+        border-radius: 2px;
+        animation: stage-bar 1.2s ease-in-out infinite;
+      }
+      @keyframes stage-spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      @keyframes stage-bar {
+        0% {
+          transform: translateX(-110%);
+        }
+        100% {
+          transform: translateX(420%);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .stage-loading .ring,
+        .stage-loading .bar i {
+          animation: none;
+        }
+      }
+      .stage-loading {
+        transition: opacity 0.45s ease;
+      }
+      .hero-stage.ready .stage-loading {
+        opacity: 0;
+      }
+      .hero-stage.no3d .stage-loading {
+        display: none;
+      }
+      .stage-hint {
+        position: absolute;
+        z-index: 2;
+        right: 16px;
+        bottom: 60px;
+        font-size: 11px;
+        letter-spacing: 1px;
+        color: var(--muted);
+        background: rgba(10, 10, 9, 0.55);
+        border: 1px solid var(--line);
+        padding: 6px 11px;
+        border-radius: 100px;
+        backdrop-filter: blur(6px);
+        pointer-events: none;
+      }
+      .hero-stage.no3d .stage-hint {
+        display: none;
+      }
+      .stage-fallback {
+        position: absolute;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-size: 15px;
+        color: var(--muted);
+        background: #111;
+        letter-spacing: 1px;
+        text-align: center;
+        padding: 20px;
+      }
+      .stage-tagchip {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        background: var(--lime);
+        color: #0a0a09;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 6px 12px;
+        border-radius: 100px;
+      }
+      .stage-model {
+        position: absolute;
+        bottom: 64px;
+        left: 16px;
+        z-index: 2;
+        font-family: var(--font-display);
+        font-size: 15px;
+        color: #fff;
+        text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+      }
 
-  /* brand strip */
-  .brand-strip{
-    display:flex; justify-content:center; flex-wrap:wrap; gap:44px;
-    padding:56px 0; opacity:0.55;
-  }
-  .brand-strip button{
-    background:none; border:none; color:var(--muted); font-family:var(--font-display);
-    font-size:15px; letter-spacing:1px; transition:opacity .2s, color .2s;
-  }
-  .brand-strip button:hover, .brand-strip button.active{color:var(--lime); opacity:1;}
+      /* search card */
+      .search-card {
+        position: relative;
+        z-index: 2;
+        margin: -46px auto 0;
+        max-width: 840px;
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: 16px;
+        padding: 22px 22px 20px;
+        box-shadow: 0 30px 60px rgba(0, 0, 0, 0.45);
+      }
+      .search-tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 18px;
+        width: fit-content;
+        background: var(--surface-2);
+        padding: 4px;
+        border-radius: 9px;
+      }
+      .search-tabs button {
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 18px;
+        border-radius: 6px;
+        transition: all 0.2s;
+      }
+      .search-tabs button.active {
+        background: var(--lime);
+        color: #0a0a09;
+      }
+      .search-fields {
+        display: grid;
+        grid-template-columns: 1.2fr 1.2fr 1fr auto;
+        gap: 14px;
+        align-items: end;
+      }
+      @media (max-width: 760px) {
+        .search-fields {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .field label {
+        display: block;
+        font-size: 10.5px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: var(--muted-2);
+        margin-bottom: 7px;
+      }
+      .field .control {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 10px 12px;
+        background: #0f0f0e;
+      }
+      .field .control svg {
+        width: 15px;
+        height: 15px;
+        color: var(--muted);
+        flex-shrink: 0;
+      }
+      .field input,
+      .field select {
+        background: none;
+        border: none;
+        color: var(--text);
+        font-size: 13.5px;
+        width: 100%;
+        font-family: inherit;
+      }
+      .field select {
+        appearance: none;
+        cursor: pointer;
+      }
+      .field input:focus,
+      .field select:focus {
+        outline: none;
+      }
+      .search-btn {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        justify-content: center;
+        background: var(--lime);
+        color: #0a0a09;
+        border: none;
+        border-radius: 8px;
+        padding: 12px 22px;
+        font-weight: 700;
+        font-size: 13.5px;
+        white-space: nowrap;
+        height: 41px;
+      }
+      .search-btn:hover {
+        background: #d8ff6b;
+      }
+      @media (max-width: 760px) {
+        .search-btn {
+          grid-column: 1/-1;
+        }
+      }
 
-  /* section heading pattern */
-  .section{padding:64px 0;}
-  .section-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:28px; gap:20px; flex-wrap:wrap;}
-  .section-head .eyebrow{color:var(--lime); font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase; margin-bottom:8px; display:block;}
-  .section-head h2{font-family:var(--font-display); font-size:clamp(24px,3.5vw,32px); font-weight:600;}
-  .section-head p{color:var(--muted); font-size:14px; margin-top:6px; max-width:420px;}
-  .pill-tabs{display:flex; gap:8px; flex-wrap:wrap;}
-  .pill-tabs button{
-    background:var(--surface); border:1px solid var(--line); color:var(--muted);
-    padding:8px 16px; border-radius:100px; font-size:13px; font-weight:600; transition:all .2s;
-  }
-  .pill-tabs button.active{background:var(--lime); color:#0a0a09; border-color:var(--lime);}
-  .pill-tabs button:hover:not(.active){border-color:var(--line-strong); color:var(--text);}
+      /* brand strip */
+      .brand-strip {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 44px;
+        padding: 56px 0;
+        opacity: 0.55;
+      }
+      .brand-strip button {
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-family: var(--font-display);
+        font-size: 15px;
+        letter-spacing: 1px;
+        transition:
+          opacity 0.2s,
+          color 0.2s;
+      }
+      .brand-strip button:hover,
+      .brand-strip button.active {
+        color: var(--lime);
+        opacity: 1;
+      }
 
-  /* categories */
-  .cat-row-head{display:flex; justify-content:space-between; align-items:center; margin-bottom:20px;}
-  .carousel-nav{display:flex; gap:8px;}
-  .carousel-nav button{
-    width:34px; height:34px; border-radius:50%; border:1px solid var(--line-strong);
-    background:var(--surface); color:var(--text); display:flex; align-items:center; justify-content:center;
-  }
-  .carousel-nav button:hover{border-color:var(--lime); color:var(--lime);}
-  .cat-track{
-    display:flex; gap:16px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:6px;
-    scrollbar-width:none;
-  }
-  .cat-track::-webkit-scrollbar{display:none;}
-  .cat-card{
-    position:relative; min-width:220px; height:280px; border-radius:14px; overflow:hidden;
-    scroll-snap-align:start; border:1px solid var(--line); flex-shrink:0; background:none;
-    text-align:left; padding:0;
-  }
-  .cat-card img{width:100%; height:100%; object-fit:cover; transition:transform .5s ease; position:absolute; inset:0;}
-  .cat-card .cat-fallback{position:absolute; inset:0; background:linear-gradient(160deg,#1c1c19,#0c0c0b); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); color:var(--muted); font-size:14px;}
-  .cat-card:hover img{transform:scale(1.06);}
-  .cat-card::after{content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.85) 100%);}
-  .cat-card .cat-label{position:absolute; bottom:14px; left:14px; z-index:2; color:#fff;}
-  .cat-card .cat-label strong{display:block; font-family:var(--font-display); font-size:16px;}
-  .cat-card .cat-label span{font-size:12px; color:#c9c8c2;}
-  .cat-card.active{outline:2px solid var(--lime); outline-offset:2px;}
+      /* section heading pattern */
+      .section {
+        padding: 64px 0;
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 28px;
+        gap: 20px;
+        flex-wrap: wrap;
+      }
+      .section-head .eyebrow {
+        color: var(--lime);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+        display: block;
+      }
+      .section-head h2 {
+        font-family: var(--font-display);
+        font-size: clamp(24px, 3.5vw, 32px);
+        font-weight: 600;
+      }
+      .section-head p {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 6px;
+        max-width: 420px;
+      }
+      .pill-tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .pill-tabs button {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        color: var(--muted);
+        padding: 8px 16px;
+        border-radius: 100px;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+      .pill-tabs button.active {
+        background: var(--lime);
+        color: #0a0a09;
+        border-color: var(--lime);
+      }
+      .pill-tabs button:hover:not(.active) {
+        border-color: var(--line-strong);
+        color: var(--text);
+      }
 
-  /* fleet */
-  .fleet-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
-  @media(max-width:980px){.fleet-grid{grid-template-columns:repeat(2,1fr);}}
-  @media(max-width:560px){.fleet-grid{grid-template-columns:1fr;}}
-  .car-card{
-    background:var(--surface); border:1px solid var(--line); border-radius:14px; overflow:hidden;
-    display:flex; flex-direction:column; transition:border-color .2s;
-  }
-  .car-card:hover{border-color:var(--line-strong);}
-  .car-media{position:relative; height:150px; background:#111;}
-  .car-media img{width:100%; height:100%; object-fit:cover;}
-  .car-fallback{position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:linear-gradient(160deg,#1c1c19,#0c0c0b); font-family:var(--font-display); font-size:13px; color:var(--muted); text-align:center; padding:10px;}
-  .verified-chip{
-    position:absolute; top:10px; left:10px; background:rgba(199,255,61,0.15); color:var(--lime);
-    border:1px solid rgba(199,255,61,0.4); font-size:10.5px; font-weight:700; padding:4px 9px; border-radius:100px;
-    display:flex; align-items:center; gap:4px;
-  }
-  .verified-chip svg{width:10px;height:10px;}
-  .fav-btn{
-    position:absolute; top:9px; right:9px; width:30px; height:30px; border-radius:50%;
-    background:rgba(0,0,0,0.5); border:1px solid rgba(255,255,255,0.15); color:#fff;
-    display:flex; align-items:center; justify-content:center; transition:all .2s;
-  }
-  .fav-btn svg{width:15px;height:15px;}
-  .fav-btn.active{color:var(--amber); background:rgba(0,0,0,0.65);}
-  .fav-btn.active svg{fill:var(--amber);}
-  .car-body{padding:14px 14px 16px; display:flex; flex-direction:column; gap:10px; flex:1;}
-  .car-body h3{font-family:var(--font-display); font-size:15px; font-weight:600;}
-  .car-specs{display:flex; gap:10px; flex-wrap:wrap; font-size:11.5px; color:var(--muted);}
-  .car-specs span{display:flex; align-items:center; gap:4px;}
-  .car-specs svg{width:11px;height:11px;}
-  .car-foot{display:flex; align-items:center; justify-content:space-between; margin-top:auto; padding-top:6px; border-top:1px solid var(--line);}
-  .car-price strong{font-family:var(--font-display); font-size:17px; color:var(--lime);}
-  .car-price span{font-size:11px; color:var(--muted-2);}
-  .rent-now{background:var(--lime); color:#0a0a09; border:none; padding:8px 14px; border-radius:6px; font-size:12.5px; font-weight:700;}
-  .rent-now:hover{background:#d8ff6b;}
-  .fleet-empty{grid-column:1/-1; text-align:center; padding:60px 20px; color:var(--muted); font-size:14px; border:1px dashed var(--line); border-radius:14px;}
+      /* categories */
+      .cat-row-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 20px;
+      }
+      .carousel-nav {
+        display: flex;
+        gap: 8px;
+      }
+      .carousel-nav button {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        border: 1px solid var(--line-strong);
+        background: var(--surface);
+        color: var(--text);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .carousel-nav button:hover {
+        border-color: var(--lime);
+        color: var(--lime);
+      }
+      .cat-track {
+        display: flex;
+        gap: 16px;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        padding-bottom: 6px;
+        scrollbar-width: none;
+      }
+      .cat-track::-webkit-scrollbar {
+        display: none;
+      }
+      .cat-card {
+        position: relative;
+        min-width: 220px;
+        height: 280px;
+        border-radius: 14px;
+        overflow: hidden;
+        scroll-snap-align: start;
+        border: 1px solid var(--line);
+        flex-shrink: 0;
+        background: none;
+        text-align: left;
+        padding: 0;
+      }
+      .cat-card img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.5s ease;
+        position: absolute;
+        inset: 0;
+      }
+      .cat-card .cat-fallback {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(160deg, #1c1c19, #0c0c0b);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .cat-card:hover img {
+        transform: scale(1.06);
+      }
+      .cat-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          180deg,
+          transparent 40%,
+          rgba(0, 0, 0, 0.85) 100%
+        );
+      }
+      .cat-card .cat-label {
+        position: absolute;
+        bottom: 14px;
+        left: 14px;
+        z-index: 2;
+        color: #fff;
+      }
+      .cat-card .cat-label strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 16px;
+      }
+      .cat-card .cat-label span {
+        font-size: 12px;
+        color: #c9c8c2;
+      }
+      .cat-card.active {
+        outline: 2px solid var(--lime);
+        outline-offset: 2px;
+      }
 
-  /* sell */
-  .sell-section{
-    display:grid; grid-template-columns:1fr 1fr; gap:0; border:1px solid var(--line); border-radius:18px; overflow:hidden;
-  }
-  @media(max-width:860px){.sell-section{grid-template-columns:1fr;}}
-  .sell-copy{padding:44px; background:var(--surface);}
-  .sell-copy .eyebrow{color:var(--lime); font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;}
-  .sell-copy h2{font-family:var(--font-display); font-size:28px; margin:10px 0 26px;}
-  .sell-step{display:flex; gap:14px; margin-bottom:20px;}
-  .sell-step .num{
-    width:28px; height:28px; border-radius:50%; border:1px solid var(--lime); color:var(--lime);
-    display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:700; flex-shrink:0;
-  }
-  .sell-step h4{font-size:14.5px; margin-bottom:3px;}
-  .sell-step p{font-size:13px; color:var(--muted);}
-  .sell-media{position:relative; min-height:280px;}
-  .sell-media img{width:100%; height:100%; object-fit:cover; position:absolute; inset:0;}
-  .sell-media .sell-fallback{position:absolute; inset:0; background:linear-gradient(160deg,#1c1c19,#0c0c0b);}
+      /* fleet */
+      .fleet-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 18px;
+      }
+      @media (max-width: 980px) {
+        .fleet-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 560px) {
+        .fleet-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .car-card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        transition: border-color 0.2s;
+      }
+      .car-card:hover {
+        border-color: var(--line-strong);
+      }
+      .car-media {
+        position: relative;
+        height: 150px;
+        background: #111;
+      }
+      .car-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .car-fallback {
+        position: absolute;
+        inset: 0;
+        display: none;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(160deg, #1c1c19, #0c0c0b);
+        font-family: var(--font-display);
+        font-size: 13px;
+        color: var(--muted);
+        text-align: center;
+        padding: 10px;
+      }
+      .verified-chip {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: rgba(199, 255, 61, 0.15);
+        color: var(--lime);
+        border: 1px solid rgba(199, 255, 61, 0.4);
+        font-size: 10.5px;
+        font-weight: 700;
+        padding: 4px 9px;
+        border-radius: 100px;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .verified-chip svg {
+        width: 10px;
+        height: 10px;
+      }
+      .fav-btn {
+        position: absolute;
+        top: 9px;
+        right: 9px;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        color: #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: all 0.2s;
+      }
+      .fav-btn svg {
+        width: 15px;
+        height: 15px;
+      }
+      .fav-btn.active {
+        color: var(--amber);
+        background: rgba(0, 0, 0, 0.65);
+      }
+      .fav-btn.active svg {
+        fill: var(--amber);
+      }
+      .car-body {
+        padding: 14px 14px 16px;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+        flex: 1;
+      }
+      .car-body h3 {
+        font-family: var(--font-display);
+        font-size: 15px;
+        font-weight: 600;
+      }
+      .car-specs {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 11.5px;
+        color: var(--muted);
+      }
+      .car-specs span {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .car-specs svg {
+        width: 11px;
+        height: 11px;
+      }
+      .car-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-top: auto;
+        padding-top: 6px;
+        border-top: 1px solid var(--line);
+      }
+      .car-price strong {
+        font-family: var(--font-display);
+        font-size: 17px;
+        color: var(--lime);
+      }
+      .car-price span {
+        font-size: 11px;
+        color: var(--muted-2);
+      }
+      .rent-now {
+        background: var(--lime);
+        color: #0a0a09;
+        border: none;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-size: 12.5px;
+        font-weight: 700;
+      }
+      .rent-now:hover {
+        background: #d8ff6b;
+      }
+      .fleet-empty {
+        grid-column: 1/-1;
+        text-align: center;
+        padding: 60px 20px;
+        color: var(--muted);
+        font-size: 14px;
+        border: 1px dashed var(--line);
+        border-radius: 14px;
+      }
 
-  /* deals */
-  .deal-timer{
-    display:inline-flex; align-items:center; gap:8px; background:rgba(255,106,61,0.12); color:var(--amber);
-    border:1px solid rgba(255,106,61,0.35); padding:7px 14px; border-radius:100px; font-size:12.5px; font-weight:600; margin-bottom:20px;
-  }
-  .deal-timer svg{width:13px;height:13px;}
-  .deals-grid{display:grid; grid-template-columns:1fr 1fr; gap:18px;}
-  @media(max-width:760px){.deals-grid{grid-template-columns:1fr;}}
-  .deal-card{position:relative; height:220px; border-radius:16px; overflow:hidden; border:1px solid var(--line);}
-  .deal-card img{position:absolute; inset:0; width:100%; height:100%; object-fit:cover;}
-  .deal-card .deal-fallback{position:absolute; inset:0; background:linear-gradient(160deg,#1c1c19,#0c0c0b);}
-  .deal-card::after{content:''; position:absolute; inset:0; background:linear-gradient(0deg, rgba(0,0,0,0.88) 5%, rgba(0,0,0,0.05) 55%, transparent 80%);}
-  .deal-off{position:absolute; top:14px; right:14px; z-index:2; background:var(--amber); color:#0a0a09; font-size:12px; font-weight:700; padding:5px 10px; border-radius:6px;}
-  .deal-info{position:absolute; bottom:14px; left:14px; right:14px; z-index:2; display:flex; align-items:flex-end; justify-content:space-between; gap:10px;}
-  .deal-info h4{font-family:var(--font-display); font-size:16px; color:#fff; margin-bottom:6px;}
-  .deal-price{display:flex; align-items:baseline; gap:8px;}
-  .deal-price .old{font-size:12.5px; color:#a9a79f; text-decoration:line-through;}
-  .deal-price .new{font-family:var(--font-display); font-size:19px; color:var(--lime);}
-  .claim-btn{background:#fff; color:#0a0a09; border:none; padding:9px 14px; border-radius:6px; font-size:12.5px; font-weight:700; flex-shrink:0;}
-  .claim-btn.claimed{background:var(--lime); color:#0a0a09; pointer-events:none;}
-  .claim-btn:hover:not(.claimed){background:var(--lime);}
+      /* sell */
+      .sell-section {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0;
+        border: 1px solid var(--line);
+        border-radius: 18px;
+        overflow: hidden;
+      }
+      @media (max-width: 860px) {
+        .sell-section {
+          grid-template-columns: 1fr;
+        }
+      }
+      .sell-copy {
+        padding: 44px;
+        background: var(--surface);
+      }
+      .sell-copy .eyebrow {
+        color: var(--lime);
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .sell-copy h2 {
+        font-family: var(--font-display);
+        font-size: 28px;
+        margin: 10px 0 26px;
+      }
+      .sell-step {
+        display: flex;
+        gap: 14px;
+        margin-bottom: 20px;
+      }
+      .sell-step .num {
+        width: 28px;
+        height: 28px;
+        border-radius: 50%;
+        border: 1px solid var(--lime);
+        color: var(--lime);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 12px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .sell-step h4 {
+        font-size: 14.5px;
+        margin-bottom: 3px;
+      }
+      .sell-step p {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .sell-media {
+        position: relative;
+        min-height: 280px;
+      }
+      .sell-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        position: absolute;
+        inset: 0;
+      }
+      .sell-media .sell-fallback {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(160deg, #1c1c19, #0c0c0b);
+      }
 
-  /* trust */
-  .trust-row{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; text-align:center;}
-  @media(max-width:760px){.trust-row{grid-template-columns:1fr 1fr;}}
-  .trust-item{padding:28px 16px; border:1px solid var(--line); border-radius:14px;}
-  .trust-item .ico{width:42px; height:42px; margin:0 auto 14px; border-radius:50%; background:var(--surface-2); display:flex; align-items:center; justify-content:center; color:var(--lime);}
-  .trust-item .ico svg{width:19px;height:19px;}
-  .trust-item h4{font-size:14.5px; margin-bottom:6px;}
-  .trust-item p{font-size:12.5px; color:var(--muted); line-height:1.5;}
+      /* deals */
+      .deal-timer {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: rgba(255, 106, 61, 0.12);
+        color: var(--amber);
+        border: 1px solid rgba(255, 106, 61, 0.35);
+        padding: 7px 14px;
+        border-radius: 100px;
+        font-size: 12.5px;
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+      .deal-timer svg {
+        width: 13px;
+        height: 13px;
+      }
+      .deals-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+      }
+      @media (max-width: 760px) {
+        .deals-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .deal-card {
+        position: relative;
+        height: 220px;
+        border-radius: 16px;
+        overflow: hidden;
+        border: 1px solid var(--line);
+      }
+      .deal-card img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .deal-card .deal-fallback {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(160deg, #1c1c19, #0c0c0b);
+      }
+      .deal-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(
+          0deg,
+          rgba(0, 0, 0, 0.88) 5%,
+          rgba(0, 0, 0, 0.05) 55%,
+          transparent 80%
+        );
+      }
+      .deal-off {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        z-index: 2;
+        background: var(--amber);
+        color: #0a0a09;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 5px 10px;
+        border-radius: 6px;
+      }
+      .deal-info {
+        position: absolute;
+        bottom: 14px;
+        left: 14px;
+        right: 14px;
+        z-index: 2;
+        display: flex;
+        align-items: flex-end;
+        justify-content: space-between;
+        gap: 10px;
+      }
+      .deal-info h4 {
+        font-family: var(--font-display);
+        font-size: 16px;
+        color: #fff;
+        margin-bottom: 6px;
+      }
+      .deal-price {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+      }
+      .deal-price .old {
+        font-size: 12.5px;
+        color: #a9a79f;
+        text-decoration: line-through;
+      }
+      .deal-price .new {
+        font-family: var(--font-display);
+        font-size: 19px;
+        color: var(--lime);
+      }
+      .claim-btn {
+        background: #fff;
+        color: #0a0a09;
+        border: none;
+        padding: 9px 14px;
+        border-radius: 6px;
+        font-size: 12.5px;
+        font-weight: 700;
+        flex-shrink: 0;
+      }
+      .claim-btn.claimed {
+        background: var(--lime);
+        color: #0a0a09;
+        pointer-events: none;
+      }
+      .claim-btn:hover:not(.claimed) {
+        background: var(--lime);
+      }
 
-  /* stats + testimonials */
-  .stats-block{background:var(--surface); border-radius:18px; padding:44px 32px; margin-bottom:56px;}
-  .stats-row{display:grid; grid-template-columns:repeat(4,1fr); gap:20px; text-align:center; margin-bottom:44px;}
-  @media(max-width:760px){.stats-row{grid-template-columns:1fr 1fr;}}
-  .stats-row strong{display:block; font-family:var(--font-display); font-size:36px; color:var(--lime);}
-  .stats-row span{font-size:12.5px; color:var(--muted); letter-spacing:0.3px;}
-  .testi-row{display:grid; grid-template-columns:repeat(3,1fr); gap:16px;}
-  @media(max-width:860px){.testi-row{grid-template-columns:1fr;}}
-  .testi-card{background:var(--surface-2); border:1px solid var(--line); border-radius:12px; padding:20px;}
-  .stars{color:var(--lime); font-size:13px; letter-spacing:2px; margin-bottom:12px;}
-  .testi-card p{font-size:13.5px; color:#d9d8d2; line-height:1.6; margin-bottom:16px;}
-  .testi-person{display:flex; align-items:center; gap:10px;}
-  .avatar{width:34px; height:34px; border-radius:50%; background:linear-gradient(135deg,var(--lime),#5a7a1a); flex-shrink:0; display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; color:#0a0a09; font-size:13px;}
-  .testi-person strong{display:block; font-size:13px;}
-  .testi-person span{font-size:11.5px; color:var(--muted);}
+      /* trust */
+      .trust-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        text-align: center;
+      }
+      @media (max-width: 760px) {
+        .trust-row {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .trust-item {
+        padding: 28px 16px;
+        border: 1px solid var(--line);
+        border-radius: 14px;
+      }
+      .trust-item .ico {
+        width: 42px;
+        height: 42px;
+        margin: 0 auto 14px;
+        border-radius: 50%;
+        background: var(--surface-2);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--lime);
+      }
+      .trust-item .ico svg {
+        width: 19px;
+        height: 19px;
+      }
+      .trust-item h4 {
+        font-size: 14.5px;
+        margin-bottom: 6px;
+      }
+      .trust-item p {
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
 
-  /* journal */
-  .journal-grid{display:grid; grid-template-columns:repeat(3,1fr); gap:18px;}
-  @media(max-width:860px){.journal-grid{grid-template-columns:1fr;}}
-  .article-card{border:1px solid var(--line); border-radius:14px; overflow:hidden; background:var(--surface); opacity:0; transform:translateY(10px); animation:fadein .4s ease forwards;}
-  @keyframes fadein{to{opacity:1; transform:none;}}
-  .article-media{position:relative; height:150px;}
-  .article-media img{width:100%; height:100%; object-fit:cover;}
-  .article-fallback{position:absolute; inset:0; background:linear-gradient(160deg,#1c1c19,#0c0c0b);}
-  .article-tag{position:absolute; top:10px; left:10px; background:rgba(0,0,0,0.6); backdrop-filter:blur(4px); color:#fff; font-size:10.5px; font-weight:600; padding:5px 10px; border-radius:100px; letter-spacing:0.5px;}
-  .article-body{padding:16px;}
-  .article-date{font-size:11.5px; color:var(--muted-2); margin-bottom:8px;}
-  .article-body h4{font-family:var(--font-display); font-size:15px; margin-bottom:8px; line-height:1.3;}
-  .article-body p{font-size:12.5px; color:var(--muted); line-height:1.5;}
+      /* stats + testimonials */
+      .stats-block {
+        background: var(--surface);
+        border-radius: 18px;
+        padding: 44px 32px;
+        margin-bottom: 56px;
+      }
+      .stats-row {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        text-align: center;
+        margin-bottom: 44px;
+      }
+      @media (max-width: 760px) {
+        .stats-row {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      .stats-row strong {
+        display: block;
+        font-family: var(--font-display);
+        font-size: 36px;
+        color: var(--lime);
+      }
+      .stats-row span {
+        font-size: 12.5px;
+        color: var(--muted);
+        letter-spacing: 0.3px;
+      }
+      .testi-row {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+      }
+      @media (max-width: 860px) {
+        .testi-row {
+          grid-template-columns: 1fr;
+        }
+      }
+      .testi-card {
+        background: var(--surface-2);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 20px;
+      }
+      .stars {
+        color: var(--lime);
+        font-size: 13px;
+        letter-spacing: 2px;
+        margin-bottom: 12px;
+      }
+      .testi-card p {
+        font-size: 13.5px;
+        color: #d9d8d2;
+        line-height: 1.6;
+        margin-bottom: 16px;
+      }
+      .testi-person {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .avatar {
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--lime), #5a7a1a);
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: var(--font-display);
+        font-weight: 700;
+        color: #0a0a09;
+        font-size: 13px;
+      }
+      .testi-person strong {
+        display: block;
+        font-size: 13px;
+      }
+      .testi-person span {
+        font-size: 11.5px;
+        color: var(--muted);
+      }
 
-  footer{border-top:1px solid var(--line); padding:40px 0; text-align:center; color:var(--muted-2); font-size:12.5px;}
+      /* journal */
+      .journal-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 18px;
+      }
+      @media (max-width: 860px) {
+        .journal-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+      .article-card {
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        overflow: hidden;
+        background: var(--surface);
+        opacity: 0;
+        transform: translateY(10px);
+        animation: fadein 0.4s ease forwards;
+      }
+      @keyframes fadein {
+        to {
+          opacity: 1;
+          transform: none;
+        }
+      }
+      .article-media {
+        position: relative;
+        height: 150px;
+      }
+      .article-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .article-fallback {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(160deg, #1c1c19, #0c0c0b);
+      }
+      .article-tag {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background: rgba(0, 0, 0, 0.6);
+        backdrop-filter: blur(4px);
+        color: #fff;
+        font-size: 10.5px;
+        font-weight: 600;
+        padding: 5px 10px;
+        border-radius: 100px;
+        letter-spacing: 0.5px;
+      }
+      .article-body {
+        padding: 16px;
+      }
+      .article-date {
+        font-size: 11.5px;
+        color: var(--muted-2);
+        margin-bottom: 8px;
+      }
+      .article-body h4 {
+        font-family: var(--font-display);
+        font-size: 15px;
+        margin-bottom: 8px;
+        line-height: 1.3;
+      }
+      .article-body p {
+        font-size: 12.5px;
+        color: var(--muted);
+        line-height: 1.5;
+      }
 
-  /* modal */
-  .modal-overlay{
-    position:fixed; inset:0; background:rgba(0,0,0,0.7); backdrop-filter:blur(4px);
-    display:flex; align-items:center; justify-content:center; z-index:200; padding:20px;
-    opacity:0; pointer-events:none; transition:opacity .2s ease;
-  }
-  .modal-overlay.open{opacity:1; pointer-events:auto;}
-  .modal-box{
-    background:var(--surface); border:1px solid var(--line-strong); border-radius:16px; padding:28px;
-    max-width:420px; width:100%; transform:translateY(10px); transition:transform .2s ease;
-  }
-  .modal-overlay.open .modal-box{transform:none;}
-  .modal-box h3{font-family:var(--font-display); font-size:19px; margin-bottom:16px;}
-  .modal-close{position:absolute; top:16px; right:16px;}
-  .modal-box{position:relative;}
-  .modal-close-btn{position:absolute; top:16px; right:16px; background:none; border:none; color:var(--muted); font-size:18px; line-height:1;}
-  .modal-close-btn:hover{color:var(--text);}
-  .m-row{display:flex; justify-content:space-between; padding:9px 0; font-size:13.5px; border-bottom:1px solid var(--line);}
-  .m-row span:first-child{color:var(--muted);}
-  .m-total{display:flex; justify-content:space-between; padding-top:14px; font-family:var(--font-display); font-size:18px; color:var(--lime);}
-  .m-field{margin-bottom:12px;}
-  .m-field label{display:block; font-size:11.5px; color:var(--muted); margin-bottom:6px;}
-  .m-field input, .m-field select{
-    width:100%; background:#0f0f0e; border:1px solid var(--line); border-radius:7px; padding:9px 11px;
-    color:var(--text); font-size:13.5px; font-family:inherit;
-  }
-  .quote-box{background:var(--surface-2); border:1px solid var(--lime); border-radius:10px; padding:16px; text-align:center; margin-top:14px;}
-  .quote-box .amt{font-family:var(--font-display); font-size:26px; color:var(--lime);}
-  .quote-box p{font-size:12px; color:var(--muted); margin-top:4px;}
+      footer {
+        border-top: 1px solid var(--line);
+        padding: 40px 0;
+        text-align: center;
+        color: var(--muted-2);
+        font-size: 12.5px;
+      }
 
-  /* auth modal */
-  .auth-tabs{display:flex; gap:6px; margin-bottom:20px; background:var(--surface-2); padding:4px; border-radius:9px; width:fit-content;}
-  .auth-tabs button{background:none; border:none; color:var(--muted); font-size:13px; font-weight:600; padding:8px 18px; border-radius:6px; transition:all .2s;}
-  .auth-tabs button.active{background:var(--lime); color:#0a0a09;}
-  .auth-error{color:var(--amber); font-size:12.5px; margin:-4px 0 12px; line-height:1.4;}
-  .auth-hint{font-size:12.5px; color:var(--muted); text-align:center; margin-top:14px;}
-  .auth-hint a{color:var(--lime); font-weight:600;}
-  .field-error input{border-color:var(--amber) !important;}
+      /* modal */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.7);
+        backdrop-filter: blur(4px);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 200;
+        padding: 20px;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      .modal-overlay.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .modal-box {
+        background: var(--surface);
+        border: 1px solid var(--line-strong);
+        border-radius: 16px;
+        padding: 28px;
+        max-width: 420px;
+        width: 100%;
+        transform: translateY(10px);
+        transition: transform 0.2s ease;
+      }
+      .modal-overlay.open .modal-box {
+        transform: none;
+      }
+      .modal-box h3 {
+        font-family: var(--font-display);
+        font-size: 19px;
+        margin-bottom: 16px;
+      }
+      .modal-close {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+      }
+      .modal-box {
+        position: relative;
+      }
+      .modal-close-btn {
+        position: absolute;
+        top: 16px;
+        right: 16px;
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 18px;
+        line-height: 1;
+      }
+      .modal-close-btn:hover {
+        color: var(--text);
+      }
+      .m-row {
+        display: flex;
+        justify-content: space-between;
+        padding: 9px 0;
+        font-size: 13.5px;
+        border-bottom: 1px solid var(--line);
+      }
+      .m-row span:first-child {
+        color: var(--muted);
+      }
+      .m-total {
+        display: flex;
+        justify-content: space-between;
+        padding-top: 14px;
+        font-family: var(--font-display);
+        font-size: 18px;
+        color: var(--lime);
+      }
+      .m-field {
+        margin-bottom: 12px;
+      }
+      .m-field label {
+        display: block;
+        font-size: 11.5px;
+        color: var(--muted);
+        margin-bottom: 6px;
+      }
+      .m-field input,
+      .m-field select {
+        width: 100%;
+        background: #0f0f0e;
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 9px 11px;
+        color: var(--text);
+        font-size: 13.5px;
+        font-family: inherit;
+      }
+      .quote-box {
+        background: var(--surface-2);
+        border: 1px solid var(--lime);
+        border-radius: 10px;
+        padding: 16px;
+        text-align: center;
+        margin-top: 14px;
+      }
+      .quote-box .amt {
+        font-family: var(--font-display);
+        font-size: 26px;
+        color: var(--lime);
+      }
+      .quote-box p {
+        font-size: 12px;
+        color: var(--muted);
+        margin-top: 4px;
+      }
 
-  /* toast */
-  .toast{
-    position:fixed; bottom:26px; left:50%; transform:translateX(-50%) translateY(20px);
-    background:var(--lime); color:#0a0a09; padding:13px 22px; border-radius:9px; font-size:13.5px; font-weight:600;
-    z-index:300; opacity:0; transition:all .3s ease; display:flex; align-items:center; gap:8px; pointer-events:none;
-  }
-  .toast.show{opacity:1; transform:translateX(-50%) translateY(0);}
+      /* auth modal */
+      .auth-tabs {
+        display: flex;
+        gap: 6px;
+        margin-bottom: 20px;
+        background: var(--surface-2);
+        padding: 4px;
+        border-radius: 9px;
+        width: fit-content;
+      }
+      .auth-tabs button {
+        background: none;
+        border: none;
+        color: var(--muted);
+        font-size: 13px;
+        font-weight: 600;
+        padding: 8px 18px;
+        border-radius: 6px;
+        transition: all 0.2s;
+      }
+      .auth-tabs button.active {
+        background: var(--lime);
+        color: #0a0a09;
+      }
+      .auth-error {
+        color: var(--amber);
+        font-size: 12.5px;
+        margin: -4px 0 12px;
+        line-height: 1.4;
+      }
+      .auth-hint {
+        font-size: 12.5px;
+        color: var(--muted);
+        text-align: center;
+        margin-top: 14px;
+      }
+      .auth-hint a {
+        color: var(--lime);
+        font-weight: 600;
+      }
+      .field-error input {
+        border-color: var(--amber) !important;
+      }
 
-  @media (prefers-reduced-motion: reduce){
-    *{animation-duration:0.01ms !important; transition-duration:0.01ms !important; scroll-behavior:auto !important;}
-  }
-</style>
-</head>
-<body>
+      /* toast */
+      .toast {
+        position: fixed;
+        bottom: 26px;
+        left: 50%;
+        transform: translateX(-50%) translateY(20px);
+        background: var(--lime);
+        color: #0a0a09;
+        padding: 13px 22px;
+        border-radius: 9px;
+        font-size: 13.5px;
+        font-weight: 600;
+        z-index: 300;
+        opacity: 0;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        pointer-events: none;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
 
-<header class="site">
-  <div class="wrap navbar">
-    <a href="index.html" class="brand"><span class="dot"></span> VELOCE</a>
-    <nav class="links">
-      <a href="#">Rent</a>
-      <a href="./pages/buy.html">Buy</a>
-      <a href="./pages/brands.html">Brands</a>
-      <a href="./pages/journal.html">Journal</a>
-    </nav>
-    <div class="nav-right">
-      <button class="saved-pill" id="savedPillBtn" style="border:1px solid var(--line); background:transparent; color:var(--muted); cursor:pointer;">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
-        <span id="savedCount">0 Saved</span>
-      </button>
-      <button class="btn btn-ghost desktop-only" id="signInBtn">Sign in</button>
-      <button class="menu-toggle" id="menuToggleBtn" aria-label="Open menu" aria-expanded="false">
-        <svg id="menuIconOpen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
-        <svg id="menuIconClose" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;"><path d="M6 6l12 12M18 6L6 18"/></svg>
-      </button>
-    </div>
-  </div>
-  <div class="mobile-menu" id="mobileMenu">
-    <div class="wrap mobile-menu-inner">
-      <a href="#">Rent</a>
-      <a href="./pages/buy.html">Buy</a>
-      <a href="./pages/brands.html">Brands</a>
-      <a href="./pages/journal.html">Journal</a>
-      <div class="mm-actions">
-        <button class="btn btn-ghost" id="mobileSavedBtn">Saved (<span id="mobileSavedCount">0</span>)</button>
-        <button class="btn btn-lime" id="mobileSignInBtn">Sign in</button>
-      </div>
-    </div>
-  </div>
-</header>
-
-<section class="hero">
-  <div class="wrap">
-    <h1>Drive the extraordinary.<br><span class="accent">Rent it. Or own it.</span></h1>
-    <div class="hero-stats">
-      <div><strong>1,200+</strong><span>FLEET SIZE</span></div>
-      <div><strong>24h</strong><span>FAST DELIVERY</span></div>
-      <div><strong>150k+</strong><span>HAPPY CLIENTS</span></div>
-    </div>
-
-    <div class="hero-stage">
-      <div class="stage-glow"></div>
-      <div class="stage-panel">
-        <div class="stage-img-wrap">
-          <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80" alt="Porsche 911 Turbo S" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="stage-fallback">PORSCHE 911 TURBO S</div>
-          <div class="stage-tagchip">VELOCE</div>
-          <div class="stage-model">Porsche 911 Turbo S</div>
-        </div>
-      </div>
-
-      <div class="search-card">
-        <div class="search-tabs" id="searchTabs">
-          <button class="active" data-mode="rent">Rent</button>
-          <button data-mode="buy">Buy</button>
-          <button data-mode="sell">Sell</button>
-        </div>
-        <div class="search-fields">
-          <div class="field">
-            <label>Location</label>
-            <div class="control">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg>
-              <input id="locationInput" value="Beverly Hills, CA">
-            </div>
-          </div>
-          <div class="field" id="dateField">
-            <label id="dateLabel">Date Range</label>
-            <div class="control">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></svg>
-              <input id="dateInput" value="24 Oct – 28 Oct">
-            </div>
-          </div>
-          <div class="field">
-            <label>Car Brand</label>
-            <div class="control">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13"/><rect x="2" y="13" width="20" height="6" rx="1.5"/><circle cx="7" cy="19" r="1.5"/><circle cx="17" cy="19" r="1.5"/></svg>
-              <select id="brandSelect">
-                <option>All Brands</option>
-                <option>Porsche</option>
-                <option>Ferrari</option>
-                <option>Lamborghini</option>
-                <option>Mercedes-Benz</option>
-                <option>BMW</option>
-                <option>Audi</option>
-                <option>Rolls-Royce</option>
-                <option>Tesla</option>
-              </select>
-            </div>
-          </div>
-          <button class="search-btn" id="searchBtn">
-            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.35-4.35"/></svg>
-            Search
-          </button>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<div class="wrap">
-  <div class="brand-strip" id="brandStrip">
-    <button data-brand="Mercedes-Benz">Mercedes-Benz</button>
-    <button data-brand="BMW">BMW</button>
-    <button data-brand="Porsche">PORSCHE</button>
-    <button data-brand="Audi">Audi</button>
-    <button data-brand="Ferrari">FERRARI</button>
-    <button data-brand="Lamborghini">LAMBORGHINI</button>
-  </div>
-  <div style="text-align:center; margin-top:-20px; padding-bottom:20px;">
-    <a href="brands.html" style="font-size:12.5px; color:var(--muted); border-bottom:1px solid var(--line-strong); padding-bottom:2px;">View all manufacturer partners →</a>
-  </div>
-</div>
-
-<section class="section">
-  <div class="wrap">
-    <div class="cat-row-head">
-      <div>
-        <span class="eyebrow" style="color:var(--lime); font-size:12px; font-weight:700; letter-spacing:1.5px; text-transform:uppercase;">Categories</span>
-        <h2 style="font-family:var(--font-display); font-size:22px; margin-top:6px;">Browse by category</h2>
-      </div>
-      <div class="carousel-nav">
-        <button id="catPrev" aria-label="Scroll left">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
-        </button>
-        <button id="catNext" aria-label="Scroll right">
-          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
-        </button>
-      </div>
-    </div>
-    <div class="cat-track" id="catTrack"></div>
-  </div>
-</section>
-
-<section class="section" id="fleet">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">Exquisite Selection</span>
-        <h2>The Premium Fleet</h2>
-      </div>
-      <div class="pill-tabs" id="fleetTabs">
-        <button class="active" data-tab="all">All</button>
-        <button data-tab="hypercar">Hypercars</button>
-        <button data-tab="convertible">Convertibles</button>
-        <button data-tab="daily">Daily Luxury</button>
-      </div>
-    </div>
-    <div class="fleet-grid" id="fleetGrid"></div>
-  </div>
-</section>
-
-<section class="section" id="sell">
-  <div class="wrap">
-    <div class="sell-section">
-      <div class="sell-copy">
-        <span class="eyebrow">Sell your car</span>
-        <h2>Sell your car in 24 hours.</h2>
-        <div class="sell-step">
-          <div class="num">1</div>
-          <div><h4>Get an Instant Quote</h4><p>Input your car details and get a market-based valuation in seconds.</p></div>
-        </div>
-        <div class="sell-step">
-          <div class="num">2</div>
-          <div><h4>Free Inspection</h4><p>We come to you. Our specialists conduct a rapid 20-point diagnostic.</p></div>
-        </div>
-        <div class="sell-step">
-          <div class="num">3</div>
-          <div><h4>Immediate Payment</h4><p>Walk away with cash or bank transfer once the keys are handed over.</p></div>
-        </div>
-        <button class="btn btn-lime" id="appraisalBtn">Start Appraisal</button>
-      </div>
-      <div class="sell-media">
-        <div class="sell-fallback"></div>
-        <img src="https://images.unsplash.com/photo-1621993202323-f438eec934ff?auto=format&fit=crop&w=900&q=80" alt="Car keys on marble table" onerror="this.style.display='none';">
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="deals">
-  <div class="wrap">
-    <span class="eyebrow" style="display:block;">Deals of the Week</span>
-    <div class="deal-timer">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>
-      Ends in <span id="countdown">08:00:00</span>
-    </div>
-    <div class="deals-grid" id="dealsGrid"></div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="trust-row">
-      <div class="trust-item">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/></svg></div>
-        <h4>Total Assurance</h4><p>Comprehensive insurance and 24/7 roadside assistance included with every rental.</p>
-      </div>
-      <div class="trust-item">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.3 6.9.9-5 4.8 1.3 6.8L12 17.7 5.9 20.8l1.3-6.8-5-4.8 6.9-.9L12 2z"/></svg></div>
-        <h4>Pristine Fleet</h4><p>Every vehicle undergoes a 150-point inspection and professional detailing before delivery.</p>
-      </div>
-      <div class="trust-item">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
-        <h4>Doorstep Delivery</h4><p>We deliver and collect the vehicle anywhere within our service radius for zero-friction.</p>
-      </div>
-      <div class="trust-item">
-        <div class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M2 10h20M6 15h4"/></svg></div>
-        <h4>No Hidden Fees</h4><p>Transparent pricing. What you see is exactly what you pay. No surprises at checkout.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section">
-  <div class="wrap">
-    <div class="stats-block">
-      <div class="stats-row">
-        <div><strong>98%</strong><span>Retention Rate</span></div>
-        <div><strong>12k+</strong><span>Annual Bookings</span></div>
-        <div><strong>5.0</strong><span>Trustpilot Score</span></div>
-        <div><strong>24h</strong><span>Customer Support</span></div>
-      </div>
-      <div class="testi-row">
-        <div class="testi-card">
-          <div class="stars">★★★★★</div>
-          <p>Veloce completely redefined my expectations for luxury rentals. The delivery was seamless, and the car was in showroom condition. Unbeatable service.</p>
-          <div class="testi-person"><div class="avatar">JT</div><div><strong>Julian Thorne</strong><span>Hedge Fund Manager</span></div></div>
-        </div>
-        <div class="testi-card">
-          <div class="stars">★★★★★</div>
-          <p>Selling my Ferrari was painless. I received a fair market quote and the payment was in my account before the transport truck left my driveway.</p>
-          <div class="testi-person"><div class="avatar">SW</div><div><strong>Sarah Williams</strong><span>Private Collector</span></div></div>
-        </div>
-        <div class="testi-card">
-          <div class="stars">★★★★★</div>
-          <p>The curation of the fleet is what sets them apart. They don't just have luxury cars, they have the absolute best specifications of those cars.</p>
-          <div class="testi-person"><div class="avatar">MC</div><div><strong>Michael Chen</strong><span>Architect</span></div></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="journal">
-  <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow">The Journal</span>
-        <h2>Editorial Insights</h2>
-      </div>
-      <a href="./pages/journal.html" class="btn btn-ghost" id="viewAllArticles" style="text-decoration:none; display:inline-block;">View All Articles</a>
-    </div>
-    <div class="journal-grid" id="journalGrid"></div>
-  </div>
-</section>
-
-<footer class="bg-[#0b0c0e] text-white">
-
-  <!-- Main Footer -->
-  <div class="max-w-7xl mx-auto px-6 md:px-10 py-16">
-
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16">
-
-      <!-- Logo -->
-      <div>
-        <h2 class="text-2xl font-bold tracking-tight">
-          VELOC<span class="text-lime-400">E</span>
-        </h2>
-
-        <p class="text-gray-400 text-sm leading-6 mt-5 max-w-xs">
-          Curating the world's most extraordinary automotive
-          experiences since 2018.
-        </p>
-
-        <div class="flex gap-3 mt-6">
-          <a href="#"
-            class="w-10 h-10 rounded-full border border-gray-800
-            flex items-center justify-center text-gray-400
-            hover:text-lime-400 hover:border-lime-400 transition">
-            ↗
-          </a>
-
-          <a href="#"
-            class="w-10 h-10 rounded-full border border-gray-800
-            flex items-center justify-center text-gray-400
-            hover:text-lime-400 hover:border-lime-400 transition">
-            ◉
-          </a>
-
-          <a href="#"
-            class="w-10 h-10 rounded-full border border-gray-800
-            flex items-center justify-center text-gray-400
-            hover:text-lime-400 hover:border-lime-400 transition">
-            @
-          </a>
-        </div>
-      </div>
-
-
-      <!-- Fleet -->
-      <div>
-        <h3 class="text-base font-medium mb-5">
-          Fleet
-        </h3>
-
-        <ul class="space-y-3 text-sm text-gray-400">
-          <li>
-            <a href="#" class="hover:text-white transition">
-              Luxury Sedans
-            </a>
-          </li>
-
-          <li>
-            <a href="#" class="hover:text-white transition">
-              Sports Cars
-            </a>
-          </li>
-
-          <li>
-            <a href="#" class="hover:text-white transition">
-              Performance SUVs
-            </a>
-          </li>
-
-          <li>
-            <a href="#" class="hover:text-white transition">
-              Electric & Hybrid
-            </a>
-          </li>
-
-          <li>
-            <a href="#" class="hover:text-white transition">
-              Exotic Specials
-            </a>
-          </li>
-        </ul>
-      </div>
-
-
-      <!-- Company -->
-      <div>
-        <h3 class="text-base font-medium mb-5">
-          Company
-        </h3>
-
-        <ul class="space-y-3 text-sm text-gray-400">
-          <li>
-            <a href="#" class="hover:text-white transition">
-              About Us
-            </a>
-          </li>
-
-          <li>
-            <a href="#" class="hover:text-white transition">
-              Careers
-            </a>
-          </li>
-
-          <li>
-            <a href="#" class="hover:text-white transition">
-              Journal
-            </a>
-          </li>
-
-          <li>
-            <a href="#" class="hover:text-white transition">
-              Contact
-            </a>
-          </li>
-
-          <li>
-            <a href="#" class="hover:text-white transition">
-              FAQ
-            </a>
-          </li>
-        </ul>
-      </div>
-
-
-      <!-- Newsletter -->
-      <div>
-        <h3 class="text-base font-medium mb-5">
-          Newsletter
-        </h3>
-
-        <p class="text-gray-400 text-sm leading-6 mb-5">
-          Subscribe for early access to new fleet
-          arrivals and exclusive deals.
-        </p>
-
-        <div class="flex">
-
-          <input
-            type="email"
-            placeholder="Email Address"
-            class="w-full bg-[#202124] border border-gray-800
-            rounded-l-xl px-4 py-3 text-sm outline-none
-            text-white placeholder:text-gray-500
-            focus:border-lime-400"
-          />
-
+      @media (prefers-reduced-motion: reduce) {
+        * {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site">
+      <div class="wrap navbar">
+        <a href="index.html" class="brand"><span class="dot"></span> VELOCE</a>
+        <nav class="links">
+          <a href="#">Rent</a>
+          <a href="./pages/buy.html">Buy</a>
+          <a href="./pages/brands.html">Brands</a>
+          <a href="./pages/journal.html">Journal</a>
+        </nav>
+        <div class="nav-right">
           <button
-            class="w-12 ml-2 rounded-xl bg-lime-400
-            text-black flex items-center justify-center
-            hover:bg-lime-300 transition text-xl"
+            class="saved-pill"
+            id="savedPillBtn"
+            style="
+              border: 1px solid var(--line);
+              background: transparent;
+              color: var(--muted);
+              cursor: pointer;
+            "
           >
-            →
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path
+                d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"
+              />
+            </svg>
+            <span id="savedCount">0 Saved</span>
           </button>
+          <button class="btn btn-ghost desktop-only" id="signInBtn">
+            Sign in
+          </button>
+          <button
+            class="menu-toggle"
+            id="menuToggleBtn"
+            aria-label="Open menu"
+            aria-expanded="false"
+          >
+            <svg
+              id="menuIconOpen"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M3 6h18M3 12h18M3 18h18" />
+            </svg>
+            <svg
+              id="menuIconClose"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              style="display: none"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="mobile-menu" id="mobileMenu">
+        <div class="wrap mobile-menu-inner">
+          <a href="#">Rent</a>
+          <a href="./pages/buy.html">Buy</a>
+          <a href="./pages/brands.html">Brands</a>
+          <a href="./pages/journal.html">Journal</a>
+          <div class="mm-actions">
+            <button class="btn btn-ghost" id="mobileSavedBtn">
+              Saved (<span id="mobileSavedCount">0</span>)
+            </button>
+            <button class="btn btn-lime" id="mobileSignInBtn">Sign in</button>
+          </div>
+        </div>
+      </div>
+    </header>
 
+    <section class="hero">
+      <div class="wrap">
+        <h1>
+          Drive the extraordinary.<br /><span class="accent"
+            >Rent it. Or own it.</span
+          >
+        </h1>
+        <div class="hero-stats">
+          <div><strong>1,200+</strong><span>FLEET SIZE</span></div>
+          <div><strong>24h</strong><span>FAST DELIVERY</span></div>
+          <div><strong>150k+</strong><span>HAPPY CLIENTS</span></div>
         </div>
 
-        <div class="flex gap-5 mt-7 text-gray-500 text-lg">
-          ◎
-          ▣
-          ◇
+        <div class="hero-stage">
+          <div class="stage-glow"></div>
+          <div class="stage-panel">
+            <div class="stage-img-wrap">
+              <div
+                class="stage-3d"
+                id="carStage3d"
+                role="img"
+                aria-label="360 daraja aylanuvchi 3D avtomobil"
+              ></div>
+              <img
+                class="stage-poster"
+                src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80"
+                alt="Veloce fleet"
+                onerror="
+                  this.style.display = 'none';
+                  this.nextElementSibling.style.display = 'flex';
+                "
+              />
+              <div class="stage-fallback">FERRARI 458 — 360°</div>
+              <div class="stage-loading">
+                <span class="ring"></span>
+                <span class="cap">3D sahna tayyorlanmoqda</span>
+                <span class="bar"><i></i></span>
+              </div>
+              <div class="stage-tagchip">VELOCE</div>
+              <div class="stage-model">Ferrari 458 · 360°</div>
+              <div class="stage-hint">Aylantirish uchun torting</div>
+            </div>
+          </div>
+
+          <div class="search-card">
+            <div class="search-tabs" id="searchTabs">
+              <button class="active" data-mode="rent">Rent</button>
+              <button data-mode="buy">Buy</button>
+              <button data-mode="sell">Sell</button>
+            </div>
+            <div class="search-fields">
+              <div class="field">
+                <label>Location</label>
+                <div class="control">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                  </svg>
+                  <input id="locationInput" value="Beverly Hills, CA" />
+                </div>
+              </div>
+              <div class="field" id="dateField">
+                <label id="dateLabel">Date Range</label>
+                <div class="control">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <rect x="3" y="4" width="18" height="18" rx="2" />
+                    <path d="M3 10h18M8 2v4M16 2v4" />
+                  </svg>
+                  <input id="dateInput" value="24 Oct – 28 Oct" />
+                </div>
+              </div>
+              <div class="field">
+                <label>Car Brand</label>
+                <div class="control">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  >
+                    <path
+                      d="M3 13l1.5-4.5A2 2 0 0 1 6.4 7h11.2a2 2 0 0 1 1.9 1.5L21 13"
+                    />
+                    <rect x="2" y="13" width="20" height="6" rx="1.5" />
+                    <circle cx="7" cy="19" r="1.5" />
+                    <circle cx="17" cy="19" r="1.5" />
+                  </svg>
+                  <select id="brandSelect">
+                    <option>All Brands</option>
+                    <option>Porsche</option>
+                    <option>Ferrari</option>
+                    <option>Lamborghini</option>
+                    <option>Mercedes-Benz</option>
+                    <option>BMW</option>
+                    <option>Audi</option>
+                    <option>Rolls-Royce</option>
+                    <option>Tesla</option>
+                  </select>
+                </div>
+              </div>
+              <button class="search-btn" id="searchBtn">
+                <svg
+                  viewBox="0 0 24 24"
+                  width="14"
+                  height="14"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2.5"
+                >
+                  <circle cx="11" cy="11" r="7" />
+                  <path d="M21 21l-4.35-4.35" />
+                </svg>
+                Search
+              </button>
+            </div>
+          </div>
         </div>
-
       </div>
+    </section>
 
+    <div class="wrap">
+      <div class="brand-strip" id="brandStrip">
+        <button data-brand="Mercedes-Benz">Mercedes-Benz</button>
+        <button data-brand="BMW">BMW</button>
+        <button data-brand="Porsche">PORSCHE</button>
+        <button data-brand="Audi">Audi</button>
+        <button data-brand="Ferrari">FERRARI</button>
+        <button data-brand="Lamborghini">LAMBORGHINI</button>
+      </div>
+      <div style="text-align: center; margin-top: -20px; padding-bottom: 20px">
+        <a
+          href="brands.html"
+          style="
+            font-size: 12.5px;
+            color: var(--muted);
+            border-bottom: 1px solid var(--line-strong);
+            padding-bottom: 2px;
+          "
+          >View all manufacturer partners →</a
+        >
+      </div>
     </div>
 
-  </div>
+    <section class="section">
+      <div class="wrap">
+        <div class="cat-row-head">
+          <div>
+            <span
+              class="eyebrow"
+              style="
+                color: var(--lime);
+                font-size: 12px;
+                font-weight: 700;
+                letter-spacing: 1.5px;
+                text-transform: uppercase;
+              "
+              >Categories</span
+            >
+            <h2
+              style="
+                font-family: var(--font-display);
+                font-size: 22px;
+                margin-top: 6px;
+              "
+            >
+              Browse by category
+            </h2>
+          </div>
+          <div class="carousel-nav">
+            <button id="catPrev" aria-label="Scroll left">
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M15 18l-6-6 6-6" />
+              </svg>
+            </button>
+            <button id="catNext" aria-label="Scroll right">
+              <svg
+                viewBox="0 0 24 24"
+                width="16"
+                height="16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M9 18l6-6-6-6" />
+              </svg>
+            </button>
+          </div>
+        </div>
+        <div class="cat-track" id="catTrack"></div>
+      </div>
+    </section>
 
+    <section class="section" id="fleet">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Exquisite Selection</span>
+            <h2>The Premium Fleet</h2>
+          </div>
+          <div class="pill-tabs" id="fleetTabs">
+            <button class="active" data-tab="all">All</button>
+            <button data-tab="hypercar">Hypercars</button>
+            <button data-tab="convertible">Convertibles</button>
+            <button data-tab="daily">Daily Luxury</button>
+          </div>
+        </div>
+        <div class="fleet-grid" id="fleetGrid"></div>
+      </div>
+    </section>
 
-  <!-- Bottom -->
-  <div class="border-t border-[#17181a]">
+    <section class="section" id="sell">
+      <div class="wrap">
+        <div class="sell-section">
+          <div class="sell-copy">
+            <span class="eyebrow">Sell your car</span>
+            <h2>Sell your car in 24 hours.</h2>
+            <div class="sell-step">
+              <div class="num">1</div>
+              <div>
+                <h4>Get an Instant Quote</h4>
+                <p>
+                  Input your car details and get a market-based valuation in
+                  seconds.
+                </p>
+              </div>
+            </div>
+            <div class="sell-step">
+              <div class="num">2</div>
+              <div>
+                <h4>Free Inspection</h4>
+                <p>
+                  We come to you. Our specialists conduct a rapid 20-point
+                  diagnostic.
+                </p>
+              </div>
+            </div>
+            <div class="sell-step">
+              <div class="num">3</div>
+              <div>
+                <h4>Immediate Payment</h4>
+                <p>
+                  Walk away with cash or bank transfer once the keys are handed
+                  over.
+                </p>
+              </div>
+            </div>
+            <button class="btn btn-lime" id="appraisalBtn">
+              Start Appraisal
+            </button>
+          </div>
+          <div class="sell-media">
+            <div class="sell-fallback"></div>
+            <img
+              src="https://images.unsplash.com/photo-1621993202323-f438eec934ff?auto=format&fit=crop&w=900&q=80"
+              alt="Car keys on marble table"
+              onerror="this.style.display = 'none'"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
 
-    <div
-      class="max-w-7xl mx-auto px-6 md:px-10 py-8
-      flex flex-col md:flex-row justify-between
-      items-center gap-5"
-    >
+    <section class="section" id="deals">
+      <div class="wrap">
+        <span class="eyebrow" style="display: block">Deals of the Week</span>
+        <div class="deal-timer">
+          <svg
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+          >
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 7v5l3 3" />
+          </svg>
+          Ends in <span id="countdown">08:00:00</span>
+        </div>
+        <div class="deals-grid" id="dealsGrid"></div>
+      </div>
+    </section>
 
-      <p class="text-[11px] text-gray-500 uppercase">
-        © 2024 VELOCE LUXURY AUTOMOTIVE. ALL RIGHTS RESERVED.
-      </p>
+    <section class="section">
+      <div class="wrap">
+        <div class="trust-row">
+          <div class="trust-item">
+            <div class="ico">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"
+                />
+              </svg>
+            </div>
+            <h4>Total Assurance</h4>
+            <p>
+              Comprehensive insurance and 24/7 roadside assistance included with
+              every rental.
+            </p>
+          </div>
+          <div class="trust-item">
+            <div class="ico">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path
+                  d="M12 2l2.9 6.3 6.9.9-5 4.8 1.3 6.8L12 17.7 5.9 20.8l1.3-6.8-5-4.8 6.9-.9L12 2z"
+                />
+              </svg>
+            </div>
+            <h4>Pristine Fleet</h4>
+            <p>
+              Every vehicle undergoes a 150-point inspection and professional
+              detailing before delivery.
+            </p>
+          </div>
+          <div class="trust-item">
+            <div class="ico">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </div>
+            <h4>Doorstep Delivery</h4>
+            <p>
+              We deliver and collect the vehicle anywhere within our service
+              radius for zero-friction.
+            </p>
+          </div>
+          <div class="trust-item">
+            <div class="ico">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+              >
+                <rect x="2" y="6" width="20" height="13" rx="2" />
+                <path d="M2 10h20M6 15h4" />
+              </svg>
+            </div>
+            <h4>No Hidden Fees</h4>
+            <p>
+              Transparent pricing. What you see is exactly what you pay. No
+              surprises at checkout.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
 
-      <div class="flex gap-7 text-[11px] text-gray-500">
+    <section class="section">
+      <div class="wrap">
+        <div class="stats-block">
+          <div class="stats-row">
+            <div><strong>98%</strong><span>Retention Rate</span></div>
+            <div><strong>12k+</strong><span>Annual Bookings</span></div>
+            <div><strong>5.0</strong><span>Trustpilot Score</span></div>
+            <div><strong>24h</strong><span>Customer Support</span></div>
+          </div>
+          <div class="testi-row">
+            <div class="testi-card">
+              <div class="stars">★★★★★</div>
+              <p>
+                Veloce completely redefined my expectations for luxury rentals.
+                The delivery was seamless, and the car was in showroom
+                condition. Unbeatable service.
+              </p>
+              <div class="testi-person">
+                <div class="avatar">JT</div>
+                <div>
+                  <strong>Julian Thorne</strong><span>Hedge Fund Manager</span>
+                </div>
+              </div>
+            </div>
+            <div class="testi-card">
+              <div class="stars">★★★★★</div>
+              <p>
+                Selling my Ferrari was painless. I received a fair market quote
+                and the payment was in my account before the transport truck
+                left my driveway.
+              </p>
+              <div class="testi-person">
+                <div class="avatar">SW</div>
+                <div>
+                  <strong>Sarah Williams</strong><span>Private Collector</span>
+                </div>
+              </div>
+            </div>
+            <div class="testi-card">
+              <div class="stars">★★★★★</div>
+              <p>
+                The curation of the fleet is what sets them apart. They don't
+                just have luxury cars, they have the absolute best
+                specifications of those cars.
+              </p>
+              <div class="testi-person">
+                <div class="avatar">MC</div>
+                <div><strong>Michael Chen</strong><span>Architect</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
 
-        <a href="#" class="hover:text-white transition">
-          Privacy Policy
-        </a>
+    <section class="section" id="journal">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">The Journal</span>
+            <h2>Editorial Insights</h2>
+          </div>
+          <a
+            href="./pages/journal.html"
+            class="btn btn-ghost"
+            id="viewAllArticles"
+            style="text-decoration: none; display: inline-block"
+            >View All Articles</a
+          >
+        </div>
+        <div class="journal-grid" id="journalGrid"></div>
+      </div>
+    </section>
 
-        <a href="#" class="hover:text-white transition">
-          Terms of Service
-        </a>
+    <footer class="bg-[#0b0c0e] text-white">
+      <!-- Main Footer -->
+      <div class="max-w-7xl mx-auto px-6 md:px-10 py-16">
+        <div
+          class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-12 lg:gap-16"
+        >
+          <!-- Logo -->
+          <div>
+            <h2
+              class="text-2xl font-bold tracking-tight"
+            >
+              VELOC<span class="text-lime-400">E</span>
+            </h2>
 
-        <a href="#" class="hover:text-white transition">
-          Cookies
-        </a>
+            <p class="text-gray-400 text-sm leading-6 mt-5 max-w-xs">
+              Curating the world's most extraordinary automotive experiences
+              since 2018.
+            </p>
 
+            <div class="flex gap-3 mt-6">
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 hover:text-lime-400 hover:border-lime-400 transition"
+              >
+                ↗
+              </a>
+
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 hover:text-lime-400 hover:border-lime-400 transition"
+              >
+                ◉
+              </a>
+
+              <a
+                href="#"
+                class="w-10 h-10 rounded-full border border-gray-800 flex items-center justify-center text-gray-400 hover:text-lime-400 hover:border-lime-400 transition"
+              >
+                @
+              </a>
+            </div>
+          </div>
+
+          <!-- Fleet -->
+          <div>
+            <h3
+              class="text-base font-medium mb-5"
+            >
+              Fleet
+            </h3>
+
+            <ul class="space-y-3 text-sm text-gray-400">
+              <li>
+                <a href="#" class="hover:text-white transition">
+                  Luxury Sedans
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="hover:text-white transition">
+                  Sports Cars
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="hover:text-white transition">
+                  Performance SUVs
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="hover:text-white transition">
+                  Electric & Hybrid
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="hover:text-white transition">
+                  Exotic Specials
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Company -->
+          <div>
+            <h3
+              class="text-base font-medium mb-5"
+            >
+              Company
+            </h3>
+
+            <ul class="space-y-3 text-sm text-gray-400">
+              <li>
+                <a href="#" class="hover:text-white transition">
+                  About Us
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="hover:text-white transition">
+                  Careers
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="hover:text-white transition">
+                  Journal
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="hover:text-white transition">
+                  Contact
+                </a>
+              </li>
+
+              <li>
+                <a href="#" class="hover:text-white transition"> FAQ </a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Newsletter -->
+          <div>
+            <h3
+              class="text-base font-medium mb-5"
+            >
+              Newsletter
+            </h3>
+
+            <p class="text-gray-400 text-sm leading-6 mb-5">
+              Subscribe for early access to new fleet arrivals and exclusive
+              deals.
+            </p>
+
+            <div class="flex">
+              <input
+                type="email"
+                placeholder="Email Address"
+                class="w-full bg-[#202124] border border-gray-800 rounded-l-xl px-4 py-3 text-sm outline-none text-white placeholder:text-gray-500 focus:border-lime-400"
+              />
+
+              <button
+                class="w-12 ml-2 rounded-xl bg-lime-400 text-black flex items-center justify-center hover:bg-lime-300 transition text-xl"
+              >
+                →
+              </button>
+            </div>
+
+            <div class="flex gap-5 mt-7 text-gray-500 text-lg">◎ ▣ ◇</div>
+          </div>
+        </div>
       </div>
 
+      <!-- Bottom -->
+      <div class="border-t border-[#17181a]">
+        <div
+          class="max-w-7xl mx-auto px-6 md:px-10 py-8 flex flex-col md:flex-row justify-between items-center gap-5"
+        >
+          <p class="text-[11px] text-gray-500 uppercase">
+            © 2024 VELOCE LUXURY AUTOMOTIVE. ALL RIGHTS RESERVED.
+          </p>
+
+          <div
+            class="flex gap-7 text-[11px] text-gray-500"
+          >
+            <a href="#" class="hover:text-white transition">
+              Privacy Policy
+            </a>
+
+            <a href="#" class="hover:text-white transition">
+              Terms of Service
+            </a>
+
+            <a href="#" class="hover:text-white transition"> Cookies </a>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Saved Modal -->
+    <div class="modal-overlay" id="savedModal">
+      <div class="modal-box" style="max-width: 480px">
+        <button class="modal-close-btn" data-close>&times;</button>
+        <h3>Your saved cars</h3>
+        <div id="savedModalBody"></div>
+      </div>
     </div>
 
-  </div>
-
-</footer>
-
-<!-- Saved Modal -->
-<div class="modal-overlay" id="savedModal">
-  <div class="modal-box" style="max-width:480px;">
-    <button class="modal-close-btn" data-close>&times;</button>
-    <h3>Your saved cars</h3>
-    <div id="savedModalBody"></div>
-  </div>
-</div>
-
-<!-- Rent / Checkout Modal -->
-<div class="modal-overlay" id="rentModal">
-  <div class="modal-box">
-    <button class="modal-close-btn" data-close>&times;</button>
-    <div id="rentModalContent">
-      <h3>Confirm your booking</h3>
-      <div id="rentModalBody"></div>
-      <div class="m-field" style="margin-top:16px;"><label>Full name</label><input id="ckName" placeholder="e.g. Alisher Karimov"></div>
-      <div class="m-field"><label>Phone number</label><input id="ckPhone" placeholder="e.g. +998 90 123 45 67"></div>
-      <div class="m-field">
-        <label>Payment method</label>
-        <select id="ckPayment">
-          <option>Credit / Debit Card</option>
-          <option>Bank Transfer</option>
-          <option>Pay on Delivery</option>
-        </select>
+    <!-- Rent / Checkout Modal -->
+    <div class="modal-overlay" id="rentModal">
+      <div class="modal-box">
+        <button class="modal-close-btn" data-close>&times;</button>
+        <div id="rentModalContent">
+          <h3>Confirm your booking</h3>
+          <div id="rentModalBody"></div>
+          <div class="m-field" style="margin-top: 16px">
+            <label>Full name</label
+            ><input id="ckName" placeholder="e.g. Alisher Karimov" />
+          </div>
+          <div class="m-field">
+            <label>Phone number</label
+            ><input id="ckPhone" placeholder="e.g. +998 90 123 45 67" />
+          </div>
+          <div class="m-field">
+            <label>Payment method</label>
+            <select id="ckPayment">
+              <option>Credit / Debit Card</option>
+              <option>Bank Transfer</option>
+              <option>Pay on Delivery</option>
+            </select>
+          </div>
+          <button
+            class="btn btn-lime"
+            style="width: 100%; margin-top: 6px"
+            id="confirmRentBtn"
+          >
+            Place Order
+          </button>
+        </div>
+        <div id="rentModalReceipt" style="display: none"></div>
       </div>
-      <button class="btn btn-lime" style="width:100%; margin-top:6px;" id="confirmRentBtn">Place Order</button>
     </div>
-    <div id="rentModalReceipt" style="display:none;"></div>
-  </div>
-</div>
 
-<!-- Appraisal Modal -->
-<div class="modal-overlay" id="appraisalModal">
-  <div class="modal-box">
-    <button class="modal-close-btn" data-close>&times;</button>
-    <h3>Get an instant quote</h3>
-    <div class="m-field"><label>Brand</label><input id="apBrand" placeholder="e.g. Porsche"></div>
-    <div class="m-field"><label>Model</label><input id="apModel" placeholder="e.g. 911 Turbo S"></div>
-    <div class="m-field"><label>Year</label><input id="apYear" type="number" placeholder="e.g. 2023"></div>
-    <div class="m-field"><label>Mileage (km)</label><input id="apMileage" type="number" placeholder="e.g. 12000"></div>
-    <button class="btn btn-lime" style="width:100%;" id="getQuoteBtn">Get Instant Quote</button>
-    <div class="quote-box" id="quoteBox" style="display:none;">
-      <div class="amt" id="quoteAmt">$0</div>
-      <p>Estimated market valuation. Final offer confirmed after free inspection.</p>
+    <!-- Appraisal Modal -->
+    <div class="modal-overlay" id="appraisalModal">
+      <div class="modal-box">
+        <button class="modal-close-btn" data-close>&times;</button>
+        <h3>Get an instant quote</h3>
+        <div class="m-field">
+          <label>Brand</label><input id="apBrand" placeholder="e.g. Porsche" />
+        </div>
+        <div class="m-field">
+          <label>Model</label
+          ><input id="apModel" placeholder="e.g. 911 Turbo S" />
+        </div>
+        <div class="m-field">
+          <label>Year</label
+          ><input id="apYear" type="number" placeholder="e.g. 2023" />
+        </div>
+        <div class="m-field">
+          <label>Mileage (km)</label
+          ><input id="apMileage" type="number" placeholder="e.g. 12000" />
+        </div>
+        <button class="btn btn-lime" style="width: 100%" id="getQuoteBtn">
+          Get Instant Quote
+        </button>
+        <div class="quote-box" id="quoteBox" style="display: none">
+          <div class="amt" id="quoteAmt">$0</div>
+          <p>
+            Estimated market valuation. Final offer confirmed after free
+            inspection.
+          </p>
+        </div>
+      </div>
     </div>
-  </div>
-</div>
 
-<!-- Sign In / Sign Up Modal -->
-<div class="modal-overlay" id="signInModal">
-  <div class="modal-box" style="max-width:400px;">
-    <button class="modal-close-btn" data-close>&times;</button>
-    <div id="authFormArea">
-      <div class="auth-tabs" id="authTabs">
-        <button class="active" data-authmode="login">Sign In</button>
-        <button data-authmode="signup">Sign Up</button>
+    <!-- Sign In / Sign Up Modal -->
+    <div class="modal-overlay" id="signInModal">
+      <div class="modal-box" style="max-width: 400px">
+        <button class="modal-close-btn" data-close>&times;</button>
+        <div id="authFormArea">
+          <div class="auth-tabs" id="authTabs">
+            <button class="active" data-authmode="login">Sign In</button>
+            <button data-authmode="signup">Sign Up</button>
+          </div>
+          <div class="m-field" id="authNameField" style="display: none">
+            <label>Full name</label>
+            <input id="authName" placeholder="e.g. Alisher Karimov" />
+          </div>
+          <div class="m-field">
+            <label>Email</label>
+            <input id="authEmail" type="email" placeholder="you@example.com" />
+          </div>
+          <div class="m-field">
+            <label>Password</label>
+            <input
+              id="authPassword"
+              type="password"
+              placeholder="At least 6 characters"
+            />
+          </div>
+          <div class="auth-error" id="authError" style="display: none"></div>
+          <button
+            class="btn btn-lime"
+            style="width: 100%; margin-top: 6px"
+            id="authSubmitBtn"
+          >
+            Sign In
+          </button>
+          <p class="auth-hint" id="authHint">
+            Don't have an account? <a href="#" id="authSwitchLink">Sign up</a>
+          </p>
+        </div>
+        <div
+          id="authSuccess"
+          style="display: none; text-align: center; padding: 10px 0"
+        >
+          <div
+            style="
+              width: 52px;
+              height: 52px;
+              margin: 0 auto 14px;
+              border-radius: 50%;
+              background: rgba(199, 255, 61, 0.15);
+              border: 1px solid var(--lime);
+              display: flex;
+              align-items: center;
+              justify-content: center;
+            "
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="24"
+              height="24"
+              fill="none"
+              stroke="#c7ff3d"
+              stroke-width="2.5"
+            >
+              <path d="M20 6L9 17l-5-5" />
+            </svg>
+          </div>
+          <h3 style="margin-bottom: 4px" id="authWelcomeTitle">Welcome!</h3>
+          <p style="font-size: 13px; color: var(--muted); margin-bottom: 18px">
+            You're signed in as
+            <strong id="authWelcomeEmail" style="color: var(--text)"></strong>
+          </p>
+          <button class="btn btn-ghost" style="width: 100%" data-close>
+            Done
+          </button>
+        </div>
       </div>
-      <div class="m-field" id="authNameField" style="display:none;">
-        <label>Full name</label>
-        <input id="authName" placeholder="e.g. Alisher Karimov">
-      </div>
-      <div class="m-field">
-        <label>Email</label>
-        <input id="authEmail" type="email" placeholder="you@example.com">
-      </div>
-      <div class="m-field">
-        <label>Password</label>
-        <input id="authPassword" type="password" placeholder="At least 6 characters">
-      </div>
-      <div class="auth-error" id="authError" style="display:none;"></div>
-      <button class="btn btn-lime" style="width:100%; margin-top:6px;" id="authSubmitBtn">Sign In</button>
-      <p class="auth-hint" id="authHint">Don't have an account? <a href="#" id="authSwitchLink">Sign up</a></p>
     </div>
-    <div id="authSuccess" style="display:none; text-align:center; padding:10px 0;">
-      <div style="width:52px; height:52px; margin:0 auto 14px; border-radius:50%; background:rgba(199,255,61,0.15); border:1px solid var(--lime); display:flex; align-items:center; justify-content:center;">
-        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c7ff3d" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
-      </div>
-      <h3 style="margin-bottom:4px;" id="authWelcomeTitle">Welcome!</h3>
-      <p style="font-size:13px; color:var(--muted); margin-bottom:18px;">You're signed in as <strong id="authWelcomeEmail" style="color:var(--text);"></strong></p>
-      <button class="btn btn-ghost" style="width:100%;" data-close>Done</button>
-    </div>
-  </div>
-</div>
 
-<div class="toast" id="toast"></div>
+    <div class="toast" id="toast"></div>
 
-<script src="https://cdn.tailwindcss.com"></script>
-<script>
-/* ---------------- DATA ---------------- */
-const CARS = [
-  {id:1, name:"Porsche 911 Turbo S", brand:"Porsche", tags:["hypercar","sport"], speed:330, hp:650, trans:"Auto", price:950, verified:true,
-    img:"https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80"},
-  {id:2, name:"Lamborghini Huracán EVO", brand:"Lamborghini", tags:["hypercar","sport"], speed:325, hp:640, trans:"Auto", price:1450, verified:true,
-    img:"https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=600&q=80"},
-  {id:3, name:"Ferrari SF90 Stradale", brand:"Ferrari", tags:["hypercar","sport"], speed:340, hp:986, trans:"Auto", price:1600, verified:true,
-    img:"https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=600&q=80"},
-  {id:4, name:"McLaren 720S Spider", brand:"McLaren", tags:["hypercar","convertible"], speed:341, hp:710, trans:"Auto", price:1350, verified:false,
-    img:"https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=600&q=80"},
-  {id:5, name:"Rolls-Royce Dawn", brand:"Rolls-Royce", tags:["convertible","daily"], speed:250, hp:563, trans:"Auto", price:1100, verified:true,
-    img:"https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=600&q=80"},
-  {id:6, name:"Mercedes-Benz S-Class", brand:"Mercedes-Benz", tags:["daily","sedan"], speed:250, hp:429, trans:"Auto", price:420, verified:false,
-    img:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80"},
-  {id:7, name:"Range Rover Autobiography", brand:"Land Rover", tags:["daily","suv"], speed:225, hp:523, trans:"Auto", price:480, verified:false,
-    img:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80"},
-  {id:8, name:"BMW X7 M60i", brand:"BMW", tags:["daily","suv"], speed:210, hp:530, trans:"Auto", price:390, verified:false,
-    img:"https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=600&q=80"},
-  {id:9, name:"Tesla Model S Plaid", brand:"Tesla", tags:["daily","electric"], speed:322, hp:1020, trans:"Auto", price:380, verified:false,
-    img:"https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=600&q=80"},
-  {id:10, name:"Audi e-tron GT", brand:"Audi", tags:["daily","electric"], speed:245, hp:637, trans:"Auto", price:360, verified:false,
-    img:"https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80"}
-];
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      /* ---------------- DATA ---------------- */
+      const CARS = [
+        {
+          id: 1,
+          name: "Porsche 911 Turbo S",
+          brand: "Porsche",
+          tags: ["hypercar", "sport"],
+          speed: 330,
+          hp: 650,
+          trans: "Auto",
+          price: 950,
+          verified: true,
+          img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=600&q=80",
+        },
+        {
+          id: 2,
+          name: "Lamborghini Huracán EVO",
+          brand: "Lamborghini",
+          tags: ["hypercar", "sport"],
+          speed: 325,
+          hp: 640,
+          trans: "Auto",
+          price: 1450,
+          verified: true,
+          img: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=600&q=80",
+        },
+        {
+          id: 3,
+          name: "Ferrari SF90 Stradale",
+          brand: "Ferrari",
+          tags: ["hypercar", "sport"],
+          speed: 340,
+          hp: 986,
+          trans: "Auto",
+          price: 1600,
+          verified: true,
+          img: "https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=600&q=80",
+        },
+        {
+          id: 4,
+          name: "McLaren 720S Spider",
+          brand: "McLaren",
+          tags: ["hypercar", "convertible"],
+          speed: 341,
+          hp: 710,
+          trans: "Auto",
+          price: 1350,
+          verified: false,
+          img: "https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=600&q=80",
+        },
+        {
+          id: 5,
+          name: "Rolls-Royce Dawn",
+          brand: "Rolls-Royce",
+          tags: ["convertible", "daily"],
+          speed: 250,
+          hp: 563,
+          trans: "Auto",
+          price: 1100,
+          verified: true,
+          img: "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=600&q=80",
+        },
+        {
+          id: 6,
+          name: "Mercedes-Benz S-Class",
+          brand: "Mercedes-Benz",
+          tags: ["daily", "sedan"],
+          speed: 250,
+          hp: 429,
+          trans: "Auto",
+          price: 420,
+          verified: false,
+          img: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=600&q=80",
+        },
+        {
+          id: 7,
+          name: "Range Rover Autobiography",
+          brand: "Land Rover",
+          tags: ["daily", "suv"],
+          speed: 225,
+          hp: 523,
+          trans: "Auto",
+          price: 480,
+          verified: false,
+          img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=600&q=80",
+        },
+        {
+          id: 8,
+          name: "BMW X7 M60i",
+          brand: "BMW",
+          tags: ["daily", "suv"],
+          speed: 210,
+          hp: 530,
+          trans: "Auto",
+          price: 390,
+          verified: false,
+          img: "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=600&q=80",
+        },
+        {
+          id: 9,
+          name: "Tesla Model S Plaid",
+          brand: "Tesla",
+          tags: ["daily", "electric"],
+          speed: 322,
+          hp: 1020,
+          trans: "Auto",
+          price: 380,
+          verified: false,
+          img: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=600&q=80",
+        },
+        {
+          id: 10,
+          name: "Audi e-tron GT",
+          brand: "Audi",
+          tags: ["daily", "electric"],
+          speed: 245,
+          hp: 637,
+          trans: "Auto",
+          price: 360,
+          verified: false,
+          img: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=600&q=80",
+        },
+      ];
 
-const CATEGORIES = [
-  {tag:"sport", name:"Sport", img:"https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=500&q=80"},
-  {tag:"suv", name:"SUV", img:"https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=500&q=80"},
-  {tag:"sedan", name:"Sedan", img:"https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=500&q=80"},
-  {tag:"electric", name:"Electric", img:"https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=500&q=80"},
-  {tag:"convertible", name:"Convertible", img:"https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=500&q=80"},
-  {tag:"hypercar", name:"Hypercar", img:"https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=500&q=80"}
-];
+      const CATEGORIES = [
+        {
+          tag: "sport",
+          name: "Sport",
+          img: "https://images.unsplash.com/photo-1580273916550-e323be2ae537?auto=format&fit=crop&w=500&q=80",
+        },
+        {
+          tag: "suv",
+          name: "SUV",
+          img: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=500&q=80",
+        },
+        {
+          tag: "sedan",
+          name: "Sedan",
+          img: "https://images.unsplash.com/photo-1618843479313-40f8afb4b4d8?auto=format&fit=crop&w=500&q=80",
+        },
+        {
+          tag: "electric",
+          name: "Electric",
+          img: "https://images.unsplash.com/photo-1560958089-b8a1929cea89?auto=format&fit=crop&w=500&q=80",
+        },
+        {
+          tag: "convertible",
+          name: "Convertible",
+          img: "https://images.unsplash.com/photo-1621135802920-133df287f89c?auto=format&fit=crop&w=500&q=80",
+        },
+        {
+          tag: "hypercar",
+          name: "Hypercar",
+          img: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=500&q=80",
+        },
+      ];
 
-const DEALS = [
-  {name:"Lamborghini Huracán EVO", off:15, oldPrice:2500, img:"https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=700&q=80"},
-  {name:"Rolls-Royce Dawn — Night Drive", off:10, oldPrice:1600, img:"https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=700&q=80"}
-];
+      const DEALS = [
+        {
+          name: "Lamborghini Huracán EVO",
+          off: 15,
+          oldPrice: 2500,
+          img: "https://images.unsplash.com/photo-1544829099-b9a0c07fad1a?auto=format&fit=crop&w=700&q=80",
+        },
+        {
+          name: "Rolls-Royce Dawn — Night Drive",
+          off: 10,
+          oldPrice: 1600,
+          img: "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=700&q=80",
+        },
+      ];
 
-const ARTICLES = [
-  {tag:"Lifestyle", date:"March 12, 2024", title:"The Best Coastal Drives in Southern Europe", desc:"Discover the hidden gems and winding roads of the Amalfi Coast behind the wheel of a convertible.", img:"https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?auto=format&fit=crop&w=500&q=80"},
-  {tag:"Tech", date:"February 28, 2024", title:"The Evolution of Hybrid Performance", desc:"Exploring how electric assistance is pushing the boundaries of traditional internal combustion engines.", img:"https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=500&q=80"},
-  {tag:"Classics", date:"February 15, 2024", title:"Investing in Classic Automotive Icons", desc:"A guide for collectors on which vintage models are currently showing the strongest market performance.", img:"https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=500&q=80"},
-  {tag:"Culture", date:"January 30, 2024", title:"Inside the World's Most Exclusive Car Auctions", desc:"A look behind the velvet rope at how record-breaking sales are made in the hypercar market.", img:"https://images.unsplash.com/photo-1610647752706-3bb12232b3ab?auto=format&fit=crop&w=500&q=80"}
-];
+      const ARTICLES = [
+        {
+          tag: "Lifestyle",
+          date: "March 12, 2024",
+          title: "The Best Coastal Drives in Southern Europe",
+          desc: "Discover the hidden gems and winding roads of the Amalfi Coast behind the wheel of a convertible.",
+          img: "https://images.unsplash.com/photo-1533106418989-88406c7cc8ca?auto=format&fit=crop&w=500&q=80",
+        },
+        {
+          tag: "Tech",
+          date: "February 28, 2024",
+          title: "The Evolution of Hybrid Performance",
+          desc: "Exploring how electric assistance is pushing the boundaries of traditional internal combustion engines.",
+          img: "https://images.unsplash.com/photo-1617814076367-b759c7d7e738?auto=format&fit=crop&w=500&q=80",
+        },
+        {
+          tag: "Classics",
+          date: "February 15, 2024",
+          title: "Investing in Classic Automotive Icons",
+          desc: "A guide for collectors on which vintage models are currently showing the strongest market performance.",
+          img: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=500&q=80",
+        },
+        {
+          tag: "Culture",
+          date: "January 30, 2024",
+          title: "Inside the World's Most Exclusive Car Auctions",
+          desc: "A look behind the velvet rope at how record-breaking sales are made in the hypercar market.",
+          img: "https://images.unsplash.com/photo-1610647752706-3bb12232b3ab?auto=format&fit=crop&w=500&q=80",
+        },
+      ];
 
-/* ---------------- STATE ---------------- */
-function loadFavorites(){
-  try{ return new Set(JSON.parse(localStorage.getItem('veloceRentFavorites')) || []); }
-  catch(e){ return new Set(); }
-}
-function saveFavorites(){ localStorage.setItem('veloceRentFavorites', JSON.stringify([...state.favorites])); }
+      /* ---------------- STATE ---------------- */
+      function loadFavorites() {
+        try {
+          return new Set(
+            JSON.parse(localStorage.getItem("veloceRentFavorites")) || [],
+          );
+        } catch (e) {
+          return new Set();
+        }
+      }
+      function saveFavorites() {
+        localStorage.setItem(
+          "veloceRentFavorites",
+          JSON.stringify([...state.favorites]),
+        );
+      }
 
-let state = {
-  fleetTab: "all",
-  brandFilter: "All Brands",
-  favorites: loadFavorites(),
-  searchMode: "rent",
-  articlesExpanded: false
-};
+      let state = {
+        fleetTab: "all",
+        brandFilter: "All Brands",
+        favorites: loadFavorites(),
+        searchMode: "rent",
+        articlesExpanded: false,
+      };
 
-/* ---------------- HELPERS ---------------- */
-function toast(msg){
-  const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.classList.add('show');
-  clearTimeout(window._toastTimer);
-  window._toastTimer = setTimeout(()=> t.classList.remove('show'), 2600);
-}
-function imgWithFallback(src, alt, label, cls){
-  return `<img src="${src}" alt="${alt}" loading="lazy" class="${cls||''}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
-          <div class="${cls==='car-img'?'car-fallback':''}" style="display:none; position:absolute; inset:0; align-items:center; justify-content:center; background:linear-gradient(160deg,#1c1c19,#0c0c0b); font-family:var(--font-display); font-size:12px; color:var(--muted); text-align:center; padding:8px;">${label}</div>`;
-}
+      /* ---------------- HELPERS ---------------- */
+      function toast(msg) {
+        const t = document.getElementById("toast");
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(window._toastTimer);
+        window._toastTimer = setTimeout(() => t.classList.remove("show"), 2600);
+      }
+      function imgWithFallback(src, alt, label, cls) {
+        return `<img src="${src}" alt="${alt}" loading="lazy" class="${cls || ""}" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+          <div class="${cls === "car-img" ? "car-fallback" : ""}" style="display:none; position:absolute; inset:0; align-items:center; justify-content:center; background:linear-gradient(160deg,#1c1c19,#0c0c0b); font-family:var(--font-display); font-size:12px; color:var(--muted); text-align:center; padding:8px;">${label}</div>`;
+      }
 
-/* ---------------- RENDER: CATEGORIES ---------------- */
-function renderCategories(){
-  const track = document.getElementById('catTrack');
-  track.innerHTML = CATEGORIES.map(c => `
+      /* ---------------- RENDER: CATEGORIES ---------------- */
+      function renderCategories() {
+        const track = document.getElementById("catTrack");
+        track.innerHTML = CATEGORIES.map(
+          (c) => `
     <button class="cat-card" data-tag="${c.tag}">
       <img src="${c.img}" alt="${c.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
       <div class="cat-fallback" style="display:none;">${c.name.toUpperCase()}</div>
-      <div class="cat-label"><strong>${c.name}</strong><span>${CARS.filter(x=>x.tags.includes(c.tag)).length} Vehicles Available</span></div>
+      <div class="cat-label"><strong>${c.name}</strong><span>${CARS.filter((x) => x.tags.includes(c.tag)).length} Vehicles Available</span></div>
     </button>
-  `).join('');
-  track.querySelectorAll('.cat-card').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const tag = btn.dataset.tag;
-      applyCategoryFilter(tag);
-      track.querySelectorAll('.cat-card').forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-    });
-  });
-}
-document.getElementById('catPrev').onclick = ()=> document.getElementById('catTrack').scrollBy({left:-240, behavior:'smooth'});
-document.getElementById('catNext').onclick = ()=> document.getElementById('catTrack').scrollBy({left:240, behavior:'smooth'});
+  `,
+        ).join("");
+        track.querySelectorAll(".cat-card").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tag = btn.dataset.tag;
+            applyCategoryFilter(tag);
+            track
+              .querySelectorAll(".cat-card")
+              .forEach((b) => b.classList.remove("active"));
+            btn.classList.add("active");
+          });
+        });
+      }
+      document.getElementById("catPrev").onclick = () =>
+        document
+          .getElementById("catTrack")
+          .scrollBy({ left: -240, behavior: "smooth" });
+      document.getElementById("catNext").onclick = () =>
+        document
+          .getElementById("catTrack")
+          .scrollBy({ left: 240, behavior: "smooth" });
 
-function applyCategoryFilter(tag){
-  const map = {hypercar:'hypercar', convertible:'convertible', sport:'hypercar', suv:'daily', sedan:'daily', electric:'daily'};
-  const tabTarget = map[tag] || 'all';
-  state.fleetTab = tabTarget;
-  state.categoryOverride = tag;
-  document.querySelectorAll('#fleetTabs button').forEach(b=> b.classList.toggle('active', b.dataset.tab===tabTarget));
-  renderFleet();
-  document.getElementById('fleet').scrollIntoView({behavior:'smooth', block:'start'});
-}
+      function applyCategoryFilter(tag) {
+        const map = {
+          hypercar: "hypercar",
+          convertible: "convertible",
+          sport: "hypercar",
+          suv: "daily",
+          sedan: "daily",
+          electric: "daily",
+        };
+        const tabTarget = map[tag] || "all";
+        state.fleetTab = tabTarget;
+        state.categoryOverride = tag;
+        document
+          .querySelectorAll("#fleetTabs button")
+          .forEach((b) =>
+            b.classList.toggle("active", b.dataset.tab === tabTarget),
+          );
+        renderFleet();
+        document
+          .getElementById("fleet")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      }
 
-/* ---------------- RENDER: FLEET ---------------- */
-function renderFleet(){
-  const grid = document.getElementById('fleetGrid');
-  let list = CARS.slice();
+      /* ---------------- RENDER: FLEET ---------------- */
+      function renderFleet() {
+        const grid = document.getElementById("fleetGrid");
+        let list = CARS.slice();
 
-  if(state.categoryOverride){
-    list = list.filter(c => c.tags.includes(state.categoryOverride));
-  } else if(state.fleetTab !== 'all'){
-    list = list.filter(c => c.tags.includes(state.fleetTab));
-  }
-  if(state.brandFilter && state.brandFilter !== 'All Brands'){
-    list = list.filter(c => c.brand === state.brandFilter);
-  }
+        if (state.categoryOverride) {
+          list = list.filter((c) => c.tags.includes(state.categoryOverride));
+        } else if (state.fleetTab !== "all") {
+          list = list.filter((c) => c.tags.includes(state.fleetTab));
+        }
+        if (state.brandFilter && state.brandFilter !== "All Brands") {
+          list = list.filter((c) => c.brand === state.brandFilter);
+        }
 
-  if(list.length === 0){
-    grid.innerHTML = `<div class="fleet-empty">No vehicles match these filters yet. Try clearing a filter or exploring another category.</div>`;
-    return;
-  }
+        if (list.length === 0) {
+          grid.innerHTML = `<div class="fleet-empty">No vehicles match these filters yet. Try clearing a filter or exploring another category.</div>`;
+          return;
+        }
 
-  grid.innerHTML = list.map(c => `
+        grid.innerHTML = list
+          .map(
+            (c) => `
     <div class="car-card" data-id="${c.id}">
       <div class="car-media">
         <img src="${c.img}" alt="${c.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
         <div class="car-fallback" style="display:none;">${c.name.toUpperCase()}</div>
-        ${c.verified ? `<div class="verified-chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 1.7 2.9-.4 1.1 2.7 2.7 1.1-.4 2.9L22 12l-1.7 2.4.4 2.9-2.7 1.1-1.1 2.7-2.9-.4L12 22l-2.4-1.7-2.9.4-1.1-2.7-2.7-1.1.4-2.9L2 12l1.7-2.4-.4-2.9 2.7-1.1 1.1-2.7 2.9.4z"/></svg> Verified</div>` : ''}
-        <button class="fav-btn ${state.favorites.has(c.id)?'active':''}" data-favid="${c.id}" aria-label="Save to favorites">
-          <svg viewBox="0 0 24 24" fill="${state.favorites.has(c.id)?'currentColor':'none'}" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
+        ${c.verified ? `<div class="verified-chip"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 1.7 2.9-.4 1.1 2.7 2.7 1.1-.4 2.9L22 12l-1.7 2.4.4 2.9-2.7 1.1-1.1 2.7-2.9-.4L12 22l-2.4-1.7-2.9.4-1.1-2.7-2.7-1.1.4-2.9L2 12l1.7-2.4-.4-2.9 2.7-1.1 1.1-2.7 2.9.4z"/></svg> Verified</div>` : ""}
+        <button class="fav-btn ${state.favorites.has(c.id) ? "active" : ""}" data-favid="${c.id}" aria-label="Save to favorites">
+          <svg viewBox="0 0 24 24" fill="${state.favorites.has(c.id) ? "currentColor" : "none"}" stroke="currentColor" stroke-width="2"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z"/></svg>
         </button>
       </div>
       <div class="car-body">
@@ -1108,38 +2826,51 @@ function renderFleet(){
         </div>
       </div>
     </div>
-  `).join('');
+  `,
+          )
+          .join("");
 
-  grid.querySelectorAll('.fav-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      const id = Number(btn.dataset.favid);
-      if(state.favorites.has(id)){ state.favorites.delete(id); } else { state.favorites.add(id); toast('Added to favorites'); }
-      saveFavorites();
-      updateSavedCount();
-      renderFleet();
-    });
-  });
-  grid.querySelectorAll('.rent-now').forEach(btn=>{
-    btn.addEventListener('click', ()=> openRentModal(Number(btn.dataset.rentid)));
-  });
-}
+        grid.querySelectorAll(".fav-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const id = Number(btn.dataset.favid);
+            if (state.favorites.has(id)) {
+              state.favorites.delete(id);
+            } else {
+              state.favorites.add(id);
+              toast("Added to favorites");
+            }
+            saveFavorites();
+            updateSavedCount();
+            renderFleet();
+          });
+        });
+        grid.querySelectorAll(".rent-now").forEach((btn) => {
+          btn.addEventListener("click", () =>
+            openRentModal(Number(btn.dataset.rentid)),
+          );
+        });
+      }
 
-function updateSavedCount(){
-  document.getElementById('savedCount').textContent = `${state.favorites.size} Saved`;
-  document.getElementById('mobileSavedCount').textContent = state.favorites.size;
-}
+      function updateSavedCount() {
+        document.getElementById("savedCount").textContent =
+          `${state.favorites.size} Saved`;
+        document.getElementById("mobileSavedCount").textContent =
+          state.favorites.size;
+      }
 
-/* ---------------- SAVED MODAL ---------------- */
-function renderSavedModal(){
-  const body = document.getElementById('savedModalBody');
-  const saved = CARS.filter(c => state.favorites.has(c.id));
-  if(saved.length === 0){
-    body.innerHTML = `<div style="text-align:center; padding:30px 10px; color:var(--muted); font-size:13.5px;">
+      /* ---------------- SAVED MODAL ---------------- */
+      function renderSavedModal() {
+        const body = document.getElementById("savedModalBody");
+        const saved = CARS.filter((c) => state.favorites.has(c.id));
+        if (saved.length === 0) {
+          body.innerHTML = `<div style="text-align:center; padding:30px 10px; color:var(--muted); font-size:13.5px;">
       No saved cars yet. Tap the heart icon on any car in the fleet to save it here.
     </div>`;
-    return;
-  }
-  body.innerHTML = saved.map(c => `
+          return;
+        }
+        body.innerHTML = saved
+          .map(
+            (c) => `
     <div style="display:flex; gap:12px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line);">
       <div style="width:64px; height:48px; border-radius:8px; overflow:hidden; flex-shrink:0; position:relative; background:#111;">
         <img src="${c.img}" alt="${c.name}" style="width:100%; height:100%; object-fit:cover;" onerror="this.style.display='none';">
@@ -1151,108 +2882,137 @@ function renderSavedModal(){
       <button class="rent-now" data-saved-rent="${c.id}" style="flex-shrink:0;">Rent</button>
       <button data-saved-remove="${c.id}" aria-label="Remove" style="background:none; border:none; color:var(--muted); font-size:18px; flex-shrink:0;">&times;</button>
     </div>
-  `).join('');
+  `,
+          )
+          .join("");
 
-  body.querySelectorAll('[data-saved-rent]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      closeModal('savedModal');
-      openRentModal(Number(btn.dataset.savedRent));
-    });
-  });
-  body.querySelectorAll('[data-saved-remove]').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      state.favorites.delete(Number(btn.dataset.savedRemove));
-      saveFavorites();
-      updateSavedCount();
-      renderSavedModal();
-      renderFleet();
-    });
-  });
-}
-document.getElementById('savedPillBtn').addEventListener('click', ()=>{
-  renderSavedModal();
-  openModal('savedModal');
-});
+        body.querySelectorAll("[data-saved-rent]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            closeModal("savedModal");
+            openRentModal(Number(btn.dataset.savedRent));
+          });
+        });
+        body.querySelectorAll("[data-saved-remove]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.favorites.delete(Number(btn.dataset.savedRemove));
+            saveFavorites();
+            updateSavedCount();
+            renderSavedModal();
+            renderFleet();
+          });
+        });
+      }
+      document.getElementById("savedPillBtn").addEventListener("click", () => {
+        renderSavedModal();
+        openModal("savedModal");
+      });
 
-document.getElementById('fleetTabs').addEventListener('click', (e)=>{
-  const btn = e.target.closest('button');
-  if(!btn) return;
-  state.categoryOverride = null;
-  document.querySelectorAll('#catTrack .cat-card').forEach(b=>b.classList.remove('active'));
-  state.fleetTab = btn.dataset.tab;
-  document.querySelectorAll('#fleetTabs button').forEach(b=> b.classList.remove('active'));
-  btn.classList.add('active');
-  renderFleet();
-});
+      document.getElementById("fleetTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        state.categoryOverride = null;
+        document
+          .querySelectorAll("#catTrack .cat-card")
+          .forEach((b) => b.classList.remove("active"));
+        state.fleetTab = btn.dataset.tab;
+        document
+          .querySelectorAll("#fleetTabs button")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderFleet();
+      });
 
-/* ---------------- BRAND STRIP ---------------- */
-document.getElementById('brandStrip').addEventListener('click', (e)=>{
-  const btn = e.target.closest('button');
-  if(!btn) return;
-  const isActive = btn.classList.contains('active');
-  document.querySelectorAll('#brandStrip button').forEach(b=>b.classList.remove('active'));
-  if(isActive){
-    state.brandFilter = 'All Brands';
-  } else {
-    btn.classList.add('active');
-    state.brandFilter = btn.dataset.brand;
-  }
-  document.getElementById('brandSelect').value = state.brandFilter;
-  state.categoryOverride = null;
-  renderFleet();
-  document.getElementById('fleet').scrollIntoView({behavior:'smooth', block:'start'});
-});
+      /* ---------------- BRAND STRIP ---------------- */
+      document.getElementById("brandStrip").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        const isActive = btn.classList.contains("active");
+        document
+          .querySelectorAll("#brandStrip button")
+          .forEach((b) => b.classList.remove("active"));
+        if (isActive) {
+          state.brandFilter = "All Brands";
+        } else {
+          btn.classList.add("active");
+          state.brandFilter = btn.dataset.brand;
+        }
+        document.getElementById("brandSelect").value = state.brandFilter;
+        state.categoryOverride = null;
+        renderFleet();
+        document
+          .getElementById("fleet")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+      });
 
-/* ---------------- SEARCH CARD ---------------- */
-document.getElementById('searchTabs').addEventListener('click', (e)=>{
-  const btn = e.target.closest('button');
-  if(!btn) return;
-  document.querySelectorAll('#searchTabs button').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  state.searchMode = btn.dataset.mode;
-  const dateLabel = document.getElementById('dateLabel');
-  const dateInput = document.getElementById('dateInput');
-  if(state.searchMode === 'rent'){
-    dateLabel.textContent = 'Date Range';
-    dateInput.value = '24 Oct – 28 Oct';
-    dateInput.placeholder = '';
-  } else if(state.searchMode === 'buy'){
-    dateLabel.textContent = 'Budget';
-    dateInput.value = '';
-    dateInput.placeholder = 'e.g. $80,000 – $250,000';
-  } else {
-    dateLabel.textContent = 'Preferred Timeline';
-    dateInput.value = '';
-    dateInput.placeholder = 'e.g. Within 2 weeks';
-  }
-});
+      /* ---------------- SEARCH CARD ---------------- */
+      document.getElementById("searchTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        document
+          .querySelectorAll("#searchTabs button")
+          .forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.searchMode = btn.dataset.mode;
+        const dateLabel = document.getElementById("dateLabel");
+        const dateInput = document.getElementById("dateInput");
+        if (state.searchMode === "rent") {
+          dateLabel.textContent = "Date Range";
+          dateInput.value = "24 Oct – 28 Oct";
+          dateInput.placeholder = "";
+        } else if (state.searchMode === "buy") {
+          dateLabel.textContent = "Budget";
+          dateInput.value = "";
+          dateInput.placeholder = "e.g. $80,000 – $250,000";
+        } else {
+          dateLabel.textContent = "Preferred Timeline";
+          dateInput.value = "";
+          dateInput.placeholder = "e.g. Within 2 weeks";
+        }
+      });
 
-document.getElementById('searchBtn').addEventListener('click', ()=>{
-  const brand = document.getElementById('brandSelect').value;
-  state.brandFilter = brand;
-  document.querySelectorAll('#brandStrip button').forEach(b=> b.classList.toggle('active', b.dataset.brand===brand));
+      document.getElementById("searchBtn").addEventListener("click", () => {
+        const brand = document.getElementById("brandSelect").value;
+        state.brandFilter = brand;
+        document
+          .querySelectorAll("#brandStrip button")
+          .forEach((b) =>
+            b.classList.toggle("active", b.dataset.brand === brand),
+          );
 
-  if(state.searchMode === 'sell'){
-    document.getElementById('sell').scrollIntoView({behavior:'smooth', block:'start'});
-    openAppraisalModal();
-    return;
-  }
-  state.categoryOverride = null;
-  state.fleetTab = 'all';
-  document.querySelectorAll('#fleetTabs button').forEach(b=> b.classList.toggle('active', b.dataset.tab==='all'));
-  document.querySelectorAll('#catTrack .cat-card').forEach(b=>b.classList.remove('active'));
-  renderFleet();
-  document.getElementById('fleet').scrollIntoView({behavior:'smooth', block:'start'});
-  const loc = document.getElementById('locationInput').value || 'your area';
-  toast(`Showing ${state.searchMode==='buy' ? 'cars for sale' : 'rentals'} near ${loc}`);
-});
+        if (state.searchMode === "sell") {
+          document
+            .getElementById("sell")
+            .scrollIntoView({ behavior: "smooth", block: "start" });
+          openAppraisalModal();
+          return;
+        }
+        state.categoryOverride = null;
+        state.fleetTab = "all";
+        document
+          .querySelectorAll("#fleetTabs button")
+          .forEach((b) =>
+            b.classList.toggle("active", b.dataset.tab === "all"),
+          );
+        document
+          .querySelectorAll("#catTrack .cat-card")
+          .forEach((b) => b.classList.remove("active"));
+        renderFleet();
+        document
+          .getElementById("fleet")
+          .scrollIntoView({ behavior: "smooth", block: "start" });
+        const loc =
+          document.getElementById("locationInput").value || "your area";
+        toast(
+          `Showing ${state.searchMode === "buy" ? "cars for sale" : "rentals"} near ${loc}`,
+        );
+      });
 
-/* ---------------- DEALS + COUNTDOWN ---------------- */
-function renderDeals(){
-  const grid = document.getElementById('dealsGrid');
-  grid.innerHTML = DEALS.map((d,i)=>{
-    const newPrice = Math.round(d.oldPrice * (1 - d.off/100));
-    return `
+      /* ---------------- DEALS + COUNTDOWN ---------------- */
+      function renderDeals() {
+        const grid = document.getElementById("dealsGrid");
+        grid.innerHTML = DEALS.map((d, i) => {
+          const newPrice = Math.round(d.oldPrice * (1 - d.off / 100));
+          return `
     <div class="deal-card">
       <img src="${d.img}" alt="${d.name}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
       <div class="deal-fallback" style="display:none;"></div>
@@ -1265,33 +3025,40 @@ function renderDeals(){
         <button class="claim-btn" data-idx="${i}">Claim Offer</button>
       </div>
     </div>`;
-  }).join('');
-  grid.querySelectorAll('.claim-btn').forEach(btn=>{
-    btn.addEventListener('click', ()=>{
-      btn.textContent = 'Claimed ✓';
-      btn.classList.add('claimed');
-      toast('Offer claimed — check your email for the voucher');
-    });
-  });
-}
+        }).join("");
+        grid.querySelectorAll(".claim-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            btn.textContent = "Claimed ✓";
+            btn.classList.add("claimed");
+            toast("Offer claimed — check your email for the voucher");
+          });
+        });
+      }
 
-let countdownSeconds = 8*3600; // 8 hour demo countdown
-function tickCountdown(){
-  if(countdownSeconds <= 0){ countdownSeconds = 8*3600; }
-  countdownSeconds--;
-  const h = String(Math.floor(countdownSeconds/3600)).padStart(2,'0');
-  const m = String(Math.floor((countdownSeconds%3600)/60)).padStart(2,'0');
-  const s = String(countdownSeconds%60).padStart(2,'0');
-  document.getElementById('countdown').textContent = `${h}:${m}:${s}`;
-}
-setInterval(tickCountdown, 1000);
+      let countdownSeconds = 8 * 3600; // 8 hour demo countdown
+      function tickCountdown() {
+        if (countdownSeconds <= 0) {
+          countdownSeconds = 8 * 3600;
+        }
+        countdownSeconds--;
+        const h = String(Math.floor(countdownSeconds / 3600)).padStart(2, "0");
+        const m = String(Math.floor((countdownSeconds % 3600) / 60)).padStart(
+          2,
+          "0",
+        );
+        const s = String(countdownSeconds % 60).padStart(2, "0");
+        document.getElementById("countdown").textContent = `${h}:${m}:${s}`;
+      }
+      setInterval(tickCountdown, 1000);
 
-/* ---------------- JOURNAL ---------------- */
-function renderJournal(){
-  const grid = document.getElementById('journalGrid');
-  const list = state.articlesExpanded ? ARTICLES : ARTICLES.slice(0,3);
-  grid.innerHTML = list.map((a,i) => `
-    <a class="article-card" href="journal.html#article-${i+1}" style="text-decoration:none; color:inherit; display:block;">
+      /* ---------------- JOURNAL ---------------- */
+      function renderJournal() {
+        const grid = document.getElementById("journalGrid");
+        const list = state.articlesExpanded ? ARTICLES : ARTICLES.slice(0, 3);
+        grid.innerHTML = list
+          .map(
+            (a, i) => `
+    <a class="article-card" href="journal.html#article-${i + 1}" style="text-decoration:none; color:inherit; display:block;">
       <div class="article-media">
         <img src="${a.img}" alt="${a.title}" loading="lazy" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';">
         <div class="article-fallback" style="display:none;"></div>
@@ -1303,64 +3070,84 @@ function renderJournal(){
         <p>${a.desc}</p>
       </div>
     </a>
-  `).join('');
-}
+  `,
+          )
+          .join("");
+      }
 
-/* ---------------- MODALS ---------------- */
-function openModal(id){ document.getElementById(id).classList.add('open'); }
-function closeModal(id){ document.getElementById(id).classList.remove('open'); }
-document.querySelectorAll('[data-close]').forEach(btn=>{
-  btn.addEventListener('click', (e)=> closeModal(e.target.closest('.modal-overlay').id));
-});
-document.querySelectorAll('.modal-overlay').forEach(ov=>{
-  ov.addEventListener('click', (e)=>{ if(e.target === ov) closeModal(ov.id); });
-});
+      /* ---------------- MODALS ---------------- */
+      function openModal(id) {
+        document.getElementById(id).classList.add("open");
+      }
+      function closeModal(id) {
+        document.getElementById(id).classList.remove("open");
+      }
+      document.querySelectorAll("[data-close]").forEach((btn) => {
+        btn.addEventListener("click", (e) =>
+          closeModal(e.target.closest(".modal-overlay").id),
+        );
+      });
+      document.querySelectorAll(".modal-overlay").forEach((ov) => {
+        ov.addEventListener("click", (e) => {
+          if (e.target === ov) closeModal(ov.id);
+        });
+      });
 
-let activeRentCar = null;
-let orderCounter = 20140;
-const orders = [];
+      let activeRentCar = null;
+      let orderCounter = 20140;
+      const orders = [];
 
-function openRentModal(id){
-  activeRentCar = CARS.find(c=>c.id===id);
-  const dates = document.getElementById('dateInput').value || '24 Oct – 28 Oct';
-  const days = 4;
-  const total = activeRentCar.price * days;
-  document.getElementById('rentModalBody').innerHTML = `
+      function openRentModal(id) {
+        activeRentCar = CARS.find((c) => c.id === id);
+        const dates =
+          document.getElementById("dateInput").value || "24 Oct – 28 Oct";
+        const days = 4;
+        const total = activeRentCar.price * days;
+        document.getElementById("rentModalBody").innerHTML = `
     <div class="m-row"><span>Vehicle</span><span>${activeRentCar.name}</span></div>
-    <div class="m-row"><span>Location</span><span>${document.getElementById('locationInput').value || 'Beverly Hills, CA'}</span></div>
+    <div class="m-row"><span>Location</span><span>${document.getElementById("locationInput").value || "Beverly Hills, CA"}</span></div>
     <div class="m-row"><span>Dates</span><span>${dates}</span></div>
     <div class="m-row"><span>Rate</span><span>$${activeRentCar.price}/day × ${days}d</span></div>
     <div class="m-total"><span>Total</span><span>$${total.toLocaleString()}</span></div>
   `;
-  document.getElementById('ckName').value = '';
-  document.getElementById('ckPhone').value = '';
-  document.getElementById('ckPayment').selectedIndex = 0;
-  document.getElementById('rentModalContent').style.display = 'block';
-  document.getElementById('rentModalReceipt').style.display = 'none';
-  document.getElementById('rentModalReceipt').innerHTML = '';
-  const confirmBtn = document.getElementById('confirmRentBtn');
-  confirmBtn.disabled = false;
-  confirmBtn.textContent = 'Place Order';
-  openModal('rentModal');
-}
+        document.getElementById("ckName").value = "";
+        document.getElementById("ckPhone").value = "";
+        document.getElementById("ckPayment").selectedIndex = 0;
+        document.getElementById("rentModalContent").style.display = "block";
+        document.getElementById("rentModalReceipt").style.display = "none";
+        document.getElementById("rentModalReceipt").innerHTML = "";
+        const confirmBtn = document.getElementById("confirmRentBtn");
+        confirmBtn.disabled = false;
+        confirmBtn.textContent = "Place Order";
+        openModal("rentModal");
+      }
 
-document.getElementById('confirmRentBtn').addEventListener('click', ()=>{
-  const name = document.getElementById('ckName').value.trim();
-  const phone = document.getElementById('ckPhone').value.trim();
-  const payment = document.getElementById('ckPayment').value;
-  if(!name || !phone){
-    toast('Please enter your name and phone number');
-    return;
-  }
-  const days = 4;
-  const total = activeRentCar.price * days;
-  const orderId = `VLC-${orderCounter++}`;
-  orders.push({orderId, car:activeRentCar.name, name, phone, payment, total});
+      document
+        .getElementById("confirmRentBtn")
+        .addEventListener("click", () => {
+          const name = document.getElementById("ckName").value.trim();
+          const phone = document.getElementById("ckPhone").value.trim();
+          const payment = document.getElementById("ckPayment").value;
+          if (!name || !phone) {
+            toast("Please enter your name and phone number");
+            return;
+          }
+          const days = 4;
+          const total = activeRentCar.price * days;
+          const orderId = `VLC-${orderCounter++}`;
+          orders.push({
+            orderId,
+            car: activeRentCar.name,
+            name,
+            phone,
+            payment,
+            total,
+          });
 
-  document.getElementById('rentModalContent').style.display = 'none';
-  const receipt = document.getElementById('rentModalReceipt');
-  receipt.style.display = 'block';
-  receipt.innerHTML = `
+          document.getElementById("rentModalContent").style.display = "none";
+          const receipt = document.getElementById("rentModalReceipt");
+          receipt.style.display = "block";
+          receipt.innerHTML = `
     <div style="text-align:center; padding:6px 0 4px;">
       <div style="width:52px; height:52px; margin:0 auto 14px; border-radius:50%; background:rgba(199,255,61,0.15); border:1px solid var(--lime); display:flex; align-items:center; justify-content:center;">
         <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#c7ff3d" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>
@@ -1375,162 +3162,252 @@ document.getElementById('confirmRentBtn').addEventListener('click', ()=>{
     <div class="m-total"><span>Total</span><span>$${total.toLocaleString()}</span></div>
     <button class="btn btn-ghost" style="width:100%; margin-top:16px;" data-close>Done</button>
   `;
-  receipt.querySelector('[data-close]').addEventListener('click', ()=> closeModal('rentModal'));
-  toast(`Order ${orderId} confirmed — ${activeRentCar.name} is on its way`);
-});
+          receipt
+            .querySelector("[data-close]")
+            .addEventListener("click", () => closeModal("rentModal"));
+          toast(
+            `Order ${orderId} confirmed — ${activeRentCar.name} is on its way`,
+          );
+        });
 
-function openAppraisalModal(){
-  document.getElementById('quoteBox').style.display = 'none';
-  document.getElementById('apBrand').value = '';
-  document.getElementById('apModel').value = '';
-  document.getElementById('apYear').value = '';
-  document.getElementById('apMileage').value = '';
-  openModal('appraisalModal');
-}
-document.getElementById('appraisalBtn').addEventListener('click', openAppraisalModal);
+      function openAppraisalModal() {
+        document.getElementById("quoteBox").style.display = "none";
+        document.getElementById("apBrand").value = "";
+        document.getElementById("apModel").value = "";
+        document.getElementById("apYear").value = "";
+        document.getElementById("apMileage").value = "";
+        openModal("appraisalModal");
+      }
+      document
+        .getElementById("appraisalBtn")
+        .addEventListener("click", openAppraisalModal);
 
-document.getElementById('getQuoteBtn').addEventListener('click', ()=>{
-  const brand = document.getElementById('apBrand').value.trim();
-  const model = document.getElementById('apModel').value.trim();
-  const year = Number(document.getElementById('apYear').value);
-  const mileage = Number(document.getElementById('apMileage').value);
-  if(!brand || !model || !year || !mileage){
-    toast('Fill in all fields for an accurate quote');
-    return;
-  }
-  const age = Math.max(0, new Date().getFullYear() - year);
-  let base = 90000 - age*6500 - mileage*0.6;
-  base = Math.max(base, 12000);
-  const low = Math.round(base*0.92/500)*500;
-  const high = Math.round(base*1.08/500)*500;
-  document.getElementById('quoteAmt').textContent = `$${low.toLocaleString()} – $${high.toLocaleString()}`;
-  document.getElementById('quoteBox').style.display = 'block';
-});
+      document.getElementById("getQuoteBtn").addEventListener("click", () => {
+        const brand = document.getElementById("apBrand").value.trim();
+        const model = document.getElementById("apModel").value.trim();
+        const year = Number(document.getElementById("apYear").value);
+        const mileage = Number(document.getElementById("apMileage").value);
+        if (!brand || !model || !year || !mileage) {
+          toast("Fill in all fields for an accurate quote");
+          return;
+        }
+        const age = Math.max(0, new Date().getFullYear() - year);
+        let base = 90000 - age * 6500 - mileage * 0.6;
+        base = Math.max(base, 12000);
+        const low = Math.round((base * 0.92) / 500) * 500;
+        const high = Math.round((base * 1.08) / 500) * 500;
+        document.getElementById("quoteAmt").textContent =
+          `$${low.toLocaleString()} – $${high.toLocaleString()}`;
+        document.getElementById("quoteBox").style.display = "block";
+      });
 
-/* ---------------- MOBILE MENU ---------------- */
-const menuToggleBtn = document.getElementById('menuToggleBtn');
-const mobileMenu = document.getElementById('mobileMenu');
-function setMobileMenu(open){
-  mobileMenu.classList.toggle('open', open);
-  menuToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-  document.getElementById('menuIconOpen').style.display = open ? 'none' : 'block';
-  document.getElementById('menuIconClose').style.display = open ? 'block' : 'none';
-}
-menuToggleBtn.addEventListener('click', ()=> setMobileMenu(!mobileMenu.classList.contains('open')));
-mobileMenu.querySelectorAll('a').forEach(a=> a.addEventListener('click', ()=> setMobileMenu(false)));
-window.addEventListener('resize', ()=>{ if(window.innerWidth > 860) setMobileMenu(false); });
+      /* ---------------- MOBILE MENU ---------------- */
+      const menuToggleBtn = document.getElementById("menuToggleBtn");
+      const mobileMenu = document.getElementById("mobileMenu");
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle("open", open);
+        menuToggleBtn.setAttribute("aria-expanded", open ? "true" : "false");
+        document.getElementById("menuIconOpen").style.display = open
+          ? "none"
+          : "block";
+        document.getElementById("menuIconClose").style.display = open
+          ? "block"
+          : "none";
+      }
+      menuToggleBtn.addEventListener("click", () =>
+        setMobileMenu(!mobileMenu.classList.contains("open")),
+      );
+      mobileMenu
+        .querySelectorAll("a")
+        .forEach((a) =>
+          a.addEventListener("click", () => setMobileMenu(false)),
+        );
+      window.addEventListener("resize", () => {
+        if (window.innerWidth > 860) setMobileMenu(false);
+      });
 
-document.getElementById('mobileSavedBtn').addEventListener('click', ()=>{
-  setMobileMenu(false);
-  renderSavedModal();
-  openModal('savedModal');
-});
+      document
+        .getElementById("mobileSavedBtn")
+        .addEventListener("click", () => {
+          setMobileMenu(false);
+          renderSavedModal();
+          openModal("savedModal");
+        });
 
-/* ---------------- SIGN IN / SIGN UP ---------------- */
-/* Auth is persisted in localStorage so it stays in sync across all Veloce pages */
-function loadUsers(){ try{ return JSON.parse(localStorage.getItem('veloceUsers')) || []; }catch(e){ return []; } }
-function saveUsers(users){ localStorage.setItem('veloceUsers', JSON.stringify(users)); }
-function loadCurrentUser(){ try{ return JSON.parse(localStorage.getItem('veloceCurrentUser')); }catch(e){ return null; } }
-function saveCurrentUser(user){ if(user) localStorage.setItem('veloceCurrentUser', JSON.stringify(user)); else localStorage.removeItem('veloceCurrentUser'); }
+      /* ---------------- SIGN IN / SIGN UP ---------------- */
+      /* Auth is persisted in localStorage so it stays in sync across all Veloce pages */
+      function loadUsers() {
+        try {
+          return JSON.parse(localStorage.getItem("veloceUsers")) || [];
+        } catch (e) {
+          return [];
+        }
+      }
+      function saveUsers(users) {
+        localStorage.setItem("veloceUsers", JSON.stringify(users));
+      }
+      function loadCurrentUser() {
+        try {
+          return JSON.parse(localStorage.getItem("veloceCurrentUser"));
+        } catch (e) {
+          return null;
+        }
+      }
+      function saveCurrentUser(user) {
+        if (user)
+          localStorage.setItem("veloceCurrentUser", JSON.stringify(user));
+        else localStorage.removeItem("veloceCurrentUser");
+      }
 
-const authState = { mode:'login', users: loadUsers(), currentUser: loadCurrentUser() };
+      const authState = {
+        mode: "login",
+        users: loadUsers(),
+        currentUser: loadCurrentUser(),
+      };
 
-function setAuthMode(mode){
-  authState.mode = mode;
-  document.querySelectorAll('#authTabs button').forEach(b=> b.classList.toggle('active', b.dataset.authmode===mode));
-  document.getElementById('authNameField').style.display = mode==='signup' ? 'block' : 'none';
-  document.getElementById('authSubmitBtn').textContent = mode==='signup' ? 'Create account' : 'Sign In';
-  const hint = document.getElementById('authHint');
-  hint.innerHTML = mode==='signup'
-    ? `Already have an account? <a href="#" id="authSwitchLink">Sign in</a>`
-    : `Don't have an account? <a href="#" id="authSwitchLink">Sign up</a>`;
-  document.getElementById('authError').style.display = 'none';
-  document.getElementById('authSwitchLink').addEventListener('click', (e)=>{
-    e.preventDefault();
-    setAuthMode(authState.mode==='login' ? 'signup' : 'login');
-  });
-}
-document.getElementById('authTabs').addEventListener('click', (e)=>{
-  const btn = e.target.closest('button');
-  if(!btn) return;
-  setAuthMode(btn.dataset.authmode);
-});
+      function setAuthMode(mode) {
+        authState.mode = mode;
+        document
+          .querySelectorAll("#authTabs button")
+          .forEach((b) =>
+            b.classList.toggle("active", b.dataset.authmode === mode),
+          );
+        document.getElementById("authNameField").style.display =
+          mode === "signup" ? "block" : "none";
+        document.getElementById("authSubmitBtn").textContent =
+          mode === "signup" ? "Create account" : "Sign In";
+        const hint = document.getElementById("authHint");
+        hint.innerHTML =
+          mode === "signup"
+            ? `Already have an account? <a href="#" id="authSwitchLink">Sign in</a>`
+            : `Don't have an account? <a href="#" id="authSwitchLink">Sign up</a>`;
+        document.getElementById("authError").style.display = "none";
+        document
+          .getElementById("authSwitchLink")
+          .addEventListener("click", (e) => {
+            e.preventDefault();
+            setAuthMode(authState.mode === "login" ? "signup" : "login");
+          });
+      }
+      document.getElementById("authTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest("button");
+        if (!btn) return;
+        setAuthMode(btn.dataset.authmode);
+      });
 
-function showAuthError(msg){
-  const el = document.getElementById('authError');
-  el.textContent = msg;
-  el.style.display = 'block';
-}
+      function showAuthError(msg) {
+        const el = document.getElementById("authError");
+        el.textContent = msg;
+        el.style.display = "block";
+      }
 
-function openSignInModal(){
-  document.getElementById('authFormArea').style.display = 'block';
-  document.getElementById('authSuccess').style.display = 'none';
-  document.getElementById('authName').value = '';
-  document.getElementById('authEmail').value = '';
-  document.getElementById('authPassword').value = '';
-  setAuthMode('login');
-  openModal('signInModal');
-}
+      function openSignInModal() {
+        document.getElementById("authFormArea").style.display = "block";
+        document.getElementById("authSuccess").style.display = "none";
+        document.getElementById("authName").value = "";
+        document.getElementById("authEmail").value = "";
+        document.getElementById("authPassword").value = "";
+        setAuthMode("login");
+        openModal("signInModal");
+      }
 
-function updateSignedInUI(){
-  const label = authState.currentUser ? authState.currentUser.name.split(' ')[0] : 'Sign in';
-  document.getElementById('signInBtn').textContent = label;
-  document.getElementById('mobileSignInBtn').textContent = label;
-  document.getElementById('signInBtn').title = authState.currentUser ? 'Click to sign out' : '';
-}
+      function updateSignedInUI() {
+        const label = authState.currentUser
+          ? authState.currentUser.name.split(" ")[0]
+          : "Sign in";
+        document.getElementById("signInBtn").textContent = label;
+        document.getElementById("mobileSignInBtn").textContent = label;
+        document.getElementById("signInBtn").title = authState.currentUser
+          ? "Click to sign out"
+          : "";
+      }
 
-document.getElementById('authSubmitBtn').addEventListener('click', ()=>{
-  const name = document.getElementById('authName').value.trim();
-  const email = document.getElementById('authEmail').value.trim().toLowerCase();
-  const password = document.getElementById('authPassword').value;
-  const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+      document.getElementById("authSubmitBtn").addEventListener("click", () => {
+        const name = document.getElementById("authName").value.trim();
+        const email = document
+          .getElementById("authEmail")
+          .value.trim()
+          .toLowerCase();
+        const password = document.getElementById("authPassword").value;
+        const emailOk = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
-  if(!emailOk){ showAuthError('Please enter a valid email address.'); return; }
-  if(password.length < 6){ showAuthError('Password must be at least 6 characters.'); return; }
+        if (!emailOk) {
+          showAuthError("Please enter a valid email address.");
+          return;
+        }
+        if (password.length < 6) {
+          showAuthError("Password must be at least 6 characters.");
+          return;
+        }
 
-  if(authState.mode === 'signup'){
-    if(!name){ showAuthError('Please enter your full name.'); return; }
-    if(authState.users.some(u=>u.email===email)){ showAuthError('An account with this email already exists.'); return; }
-    const user = {name, email, password};
-    authState.users.push(user);
-    authState.currentUser = user;
-    saveUsers(authState.users);
-  } else {
-    const user = authState.users.find(u=> u.email===email && u.password===password);
-    if(!user){ showAuthError('Incorrect email or password.'); return; }
-    authState.currentUser = user;
-  }
-  saveCurrentUser(authState.currentUser);
+        if (authState.mode === "signup") {
+          if (!name) {
+            showAuthError("Please enter your full name.");
+            return;
+          }
+          if (authState.users.some((u) => u.email === email)) {
+            showAuthError("An account with this email already exists.");
+            return;
+          }
+          const user = { name, email, password };
+          authState.users.push(user);
+          authState.currentUser = user;
+          saveUsers(authState.users);
+        } else {
+          const user = authState.users.find(
+            (u) => u.email === email && u.password === password,
+          );
+          if (!user) {
+            showAuthError("Incorrect email or password.");
+            return;
+          }
+          authState.currentUser = user;
+        }
+        saveCurrentUser(authState.currentUser);
 
-  document.getElementById('authFormArea').style.display = 'none';
-  document.getElementById('authSuccess').style.display = 'block';
-  document.getElementById('authWelcomeTitle').textContent = `Welcome, ${authState.currentUser.name.split(' ')[0]}!`;
-  document.getElementById('authWelcomeEmail').textContent = authState.currentUser.email;
-  updateSignedInUI();
-  toast(`Signed in as ${authState.currentUser.name}`);
-});
+        document.getElementById("authFormArea").style.display = "none";
+        document.getElementById("authSuccess").style.display = "block";
+        document.getElementById("authWelcomeTitle").textContent =
+          `Welcome, ${authState.currentUser.name.split(" ")[0]}!`;
+        document.getElementById("authWelcomeEmail").textContent =
+          authState.currentUser.email;
+        updateSignedInUI();
+        toast(`Signed in as ${authState.currentUser.name}`);
+      });
 
-document.getElementById('signInBtn').addEventListener('click', ()=>{
-  if(authState.currentUser){
-    authState.currentUser = null;
-    saveCurrentUser(null);
-    updateSignedInUI();
-    toast('Signed out');
-    return;
-  }
-  openSignInModal();
-});
-document.getElementById('mobileSignInBtn').addEventListener('click', ()=>{
-  setMobileMenu(false);
-  document.getElementById('signInBtn').click();
-});
-updateSignedInUI();
+      document.getElementById("signInBtn").addEventListener("click", () => {
+        if (authState.currentUser) {
+          authState.currentUser = null;
+          saveCurrentUser(null);
+          updateSignedInUI();
+          toast("Signed out");
+          return;
+        }
+        openSignInModal();
+      });
+      document
+        .getElementById("mobileSignInBtn")
+        .addEventListener("click", () => {
+          setMobileMenu(false);
+          document.getElementById("signInBtn").click();
+        });
+      updateSignedInUI();
 
-/* ---------------- INIT ---------------- */
-renderCategories();
-renderFleet();
-renderDeals();
-renderJournal();
-</script>
-</body>
+      /* ---------------- INIT ---------------- */
+      renderCategories();
+      renderFleet();
+      renderDeals();
+      renderJournal();
+    </script>
+
+    <!-- Veloce AI — o'zbek tilidagi ovozli maslahatchi -->
+    <script>
+      /* Ovoz: `node server/tts-proxy.js` ishga tushirilgan bo'lsa — haqiqiy o'zbek ovozi (Aisha / Azure).
+   Server yo'q bo'lsa widget o'zi brauzer ovoziga qaytadi. */
+      if (location.protocol.indexOf("http") === 0) {
+        window.VELOCE_TTS = { provider: "proxy", url: "/api/tts" };
+      }
+    </script>
+    <script src="./assets/veloce-ai.js"></script>
+  </body>
 </html>

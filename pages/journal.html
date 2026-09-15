@@ -1064,5 +1064,15 @@ renderGrid();
 const hashMatch = location.hash.match(/#article-(\d+)/);
 if(hashMatch){ openArticle(Number(hashMatch[1])); }
 </script>
+
+<!-- Veloce AI — o'zbek tilidagi ovozli maslahatchi -->
+<script>
+/* Ovoz: `node server/tts-proxy.js` ishga tushirilgan bo'lsa — haqiqiy o'zbek ovozi (Aisha / Azure).
+   Server yo'q bo'lsa widget o'zi brauzer ovoziga qaytadi. */
+if (location.protocol.indexOf('http') === 0) {
+  window.VELOCE_TTS = { provider: 'proxy', url: '/api/tts' };
+}
+</script>
+<script src="../assets/veloce-ai.js"></script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+# API kalitlar — hech qachon commit qilinmasin
+.env
+server/.env
+*.local
+
+# sinov fayllari
+tts-test.wav
+tts-test.mp3
+
+node_modules/
